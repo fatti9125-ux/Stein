@@ -39,3 +39,17 @@
 | nara_hitler_02 | Adolf Hitler | US National Archives | Public domain | https://catalog.archives.gov/id/213259758 |
 | nara_hitler_04 | Adolf Hitler | US National Archives | Public domain | https://catalog.archives.gov/id/213259757 |
 | nara_yanukovych_04 | President Barack Obama Talks with President Viktor Yanukovych of Ukrai | US National Archives | Public domain | https://catalog.archives.gov/id/157649544 |
+
+## Openverse / Flickr / LoC (round 2)
+| File | Title | Creator | License | Source |
+|---|---|---|---|---|
+| bashir2_01 | Kiir awaits | Al Jazeera English | BY-SA 2.0 | https://www.flickr.com/photos/32834977@N03/5322957825 |
+| bashir2_03 | 2008: Arrest Warrant Issued for the President of the Sudan | Coalition for the ICC | BY-SA 2.0 | https://www.flickr.com/photos/42977506@N08/4575327037 |
+| assad2_02 | Bashar al-Assad propaganda | watchsmart | BY 2.0 | https://www.flickr.com/photos/7741046@N06/1457463017 |
+| benali2_00 | 101102 Arab Women Organisation meets in Tunisia | اجتماع منظمة المرأة  | Magharebia | BY 2.0 | https://www.flickr.com/photos/29324474@N02/5201282813 |
+| benali2_02 | 110217 Former RCD members face exclusion in Tunisia | أعضاء سابقون في  | Magharebia | BY 2.0 | https://www.flickr.com/photos/29324474@N02/5465400758 |
+| yanukovych2_05 | Vladimir Putin and Viktor Yanukovych in 2006 | Пресс-служба Президента России | BY 4.0 | https://commons.wikimedia.org/w/index.php?curid=7428086 |
+| yanukovych2_00 | Kiev monk hearing confession during protest | jimforest | BY 2.0 | https://www.flickr.com/photos/78953420@N00/14092220243 |
+| bokassa_00 | Central Africa Republic FDC President Jean-Bedel Bokassa | Mark Morgan Trinidad A | BY 2.0 | https://www.flickr.com/photos/35902845@N08/27738192985 |
+| pinochet_08 | Murderer of Orlando Letelier and Ronni Moffitt : Gen. Augusto Pinochet |  | LoC: see page | https://www.loc.gov/item/2016648800/ |
+| mobutu_00 | Mobutu & Baudouin pagne | Tomathon | BY-SA 2.0 | https://www.flickr.com/photos/42657964@N00/5962429889 |
