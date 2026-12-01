@@ -15,3 +15,13 @@
 | gaddafi_01 | Muammar Gaddafi w gorgeous amazon guard, and , that berlusconi crook | naturalflow | BY-SA 2.0 | https://www.flickr.com/photos/70693287@N00/3621035359 |
 | hitler_03 | Adolf Hitler |  | LoC: see page | https://www.loc.gov/item/2018697093/ |
 | hitler_04 | [Adolf Hitler] |  | LoC: see page | https://www.loc.gov/item/2018697117/ |
+
+## Photos supplied by the user (fill in the exact source page before publishing)
+| File | Likely source / license |
+|---|---|
+| u_ceausescu_toast_carter, u_ceausescu_signing_carter | Jimmy Carter Library (US National Archives), public domain |
+| u_marcos_portrait, u_marcos_lbj_imelda | LBJ Library (US National Archives), public domain |
+| u_trujillo | check Commons page |
+| u_gaddafi_berlusconi | check Commons page |
+| u_mubarak_un | UN Photo: editorial use with credit "UN Photo"; check terms |
+| u_saddam_capture, u_saddam_after_capture | US Army / US government, public domain |
