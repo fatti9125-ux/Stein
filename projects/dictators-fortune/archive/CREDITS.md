@@ -53,3 +53,13 @@
 | bokassa_00 | Central Africa Republic FDC President Jean-Bedel Bokassa | Mark Morgan Trinidad A | BY 2.0 | https://www.flickr.com/photos/35902845@N08/27738192985 |
 | pinochet_08 | Murderer of Orlando Letelier and Ronni Moffitt : Gen. Augusto Pinochet |  | LoC: see page | https://www.loc.gov/item/2016648800/ |
 | mobutu_00 | Mobutu & Baudouin pagne | Tomathon | BY-SA 2.0 | https://www.flickr.com/photos/42657964@N00/5962429889 |
+
+## Portraits supplied by the user, round 2 (fill in the exact Commons page before publishing)
+| File | Notes |
+|---|---|
+| u_bashir_portrait | Omar al-Bashir; likely US Navy photo (public domain); check Commons page |
+| u_abacha_portrait | Sani Abacha official portrait; check Commons page |
+| u_pinochet_portrait | Augusto Pinochet official portrait; check Commons page |
+| u_papadoc_duvalier_father | François "Papa Doc" Duvalier, the FATHER, not Jean-Claude "Baby Doc"; not for the chapter portrait |
+| u_bokassa_salute | Jean-Bédel Bokassa saluting; check Commons page |
+| u_assad_portrait | Bashar al-Assad; likely kremlin.ru (CC BY 4.0); check Commons page |
