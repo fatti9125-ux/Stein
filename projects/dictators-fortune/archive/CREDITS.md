@@ -63,3 +63,4 @@
 | u_papadoc_duvalier_father | François "Papa Doc" Duvalier, the FATHER, not Jean-Claude "Baby Doc"; not for the chapter portrait |
 | u_bokassa_salute | Jean-Bédel Bokassa saluting; check Commons page |
 | u_assad_portrait | Bashar al-Assad; likely kremlin.ru (CC BY 4.0); check Commons page |
+| u_babydoc_portrait | Jean-Claude 'Baby Doc' Duvalier; check Commons page |
