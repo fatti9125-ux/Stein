@@ -40,7 +40,7 @@ idx_starts = sorted(x['s'] for x in S if x.get('index'))
 END_T = round(first_word_time('Ending Look at the pattern') - LEAD, 2)
 for sc in S:
     if sc.get('index'): continue
-    if sc['s'] < idx_starts[0]: sc['ch'] = dict(t="Every dictator's fortune", icon='I-moneybag', fs=64)
+    if sc['s'] < idx_starts[0]: sc['ch'] = dict(t="Every dictator's fortune", icon='H-P05-12', fs=64)
     elif sc['s'] >= END_T - 0.2: sc['ch'] = dict(t='The pattern', icon='I-hourglass', fs=72)
     else:
         k = sum(1 for x in idx_starts if x <= sc['s']) - 1

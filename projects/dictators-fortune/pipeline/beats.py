@@ -42,6 +42,10 @@ for i, (s, head, anchors, rows, extra, kwx) in enumerate(SPECS):
         mv = _money(j)
         if mv and (mv in ' '.join(head) or (j + 1 < len(TOK) and TOK[j + 1]['n'] in ('bills', 'notes', 'carat'))): mv = None
         if mv and _re.match(r'^(19|20)\d\d$', mv) and any(mv in str(sp.get('t', '')) + str(sp.get('lab', '')) + str(sp.get('cap', '')) for r in rows for sp in r): mv = None
+        if mv and not _re.match(r'^(19|20)\d\d$', mv):
+            txt = ' '.join(str(sp.get('t', '')) + ' ' + str(sp.get('lab', '')) + ' ' + str(sp.get('cap', '')) + ' ' +
+                           (f"{sp.get('pre', '')}{sp['to']:g}{sp.get('suf', '')}" if sp.get('kind') == 'n' else '') for r in rows + [new] for sp in r)
+            if mv in txt.replace(',', ''): mv = None
         if mv:
             sp = Tx(mv, tt, size=48); sp['size'] = 56
         elif t['n'] in KW and KW[t['n']][0] not in have:

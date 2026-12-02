@@ -1,0 +1,258 @@
+﻿Asset ID,Name,File,Width,Height,Transparency
+P01-01,Swiss Bank Vault,Props/Opening_and_Book_Royalties/P01-01_Swiss_Bank_Vault.png,337,324,Yes
+P01-02,Cash Inside Palace Wall,Props/Opening_and_Book_Royalties/P01-02_Cash_Inside_Palace_Wall.png,326,335,Yes
+P01-03,Bundled Banknotes,Props/Opening_and_Book_Royalties/P01-03_Bundled_Banknotes.png,312,291,Yes
+P01-04,Gold Bars,Props/Opening_and_Book_Royalties/P01-04_Gold_Bars.png,343,220,Yes
+P01-05,Royal Jewelry Box,Props/Opening_and_Book_Royalties/P01-05_Royal_Jewelry_Box.png,269,304,Yes
+P01-06,Stack of Blank Cover Books,Props/Opening_and_Book_Royalties/P01-06_Stack_of_Blank_Cover_Books.png,336,271,Yes
+P01-07,Blank Red Book,Props/Opening_and_Book_Royalties/P01-07_Blank_Red_Book.png,237,317,Yes
+P01-08,Wedding Book Gift,Props/Opening_and_Book_Royalties/P01-08_Wedding_Book_Gift.png,408,296,Yes
+P01-09,Royalty Ledger,Props/Opening_and_Book_Royalties/P01-09_Royalty_Ledger.png,361,259,Yes
+P01-10,Munich Tax File,Props/Opening_and_Book_Royalties/P01-10_Munich_Tax_File.png,334,327,Yes
+P01-11,Copyright Decree,Props/Opening_and_Book_Royalties/P01-11_Copyright_Decree.png,288,327,Yes
+P01-12,Charity Box,Props/Opening_and_Book_Royalties/P01-12_Charity_Box.png,252,308,Yes
+P02-01,Havana Casino Hotel,Props/Casinos_and_Coronations/P02-01_Havana_Casino_Hotel.png,358,323,Yes
+P02-02,Roulette Wheel and Chips,Props/Casinos_and_Coronations/P02-02_Roulette_Wheel_and_Chips.png,327,272,Yes
+P02-03,Hotel Investment Agreement,Props/Casinos_and_Coronations/P02-03_Hotel_Investment_Agreement.png,310,245,Yes
+P02-04,1950s Passenger Plane,Props/Casinos_and_Coronations/P02-04_1950s_Passenger_Plane.png,366,155,Yes
+P02-05,Cash and Art Suitcases,Props/Casinos_and_Coronations/P02-05_Cash_and_Art_Suitcases.png,353,262,Yes
+P02-06,Exile Suitcase,Props/Casinos_and_Coronations/P02-06_Exile_Suitcase.png,298,253,Yes
+P02-07,Imperial Throne,Props/Casinos_and_Coronations/P02-07_Imperial_Throne.png,274,324,Yes
+P02-08,Bokassa Diamond Crown,Props/Casinos_and_Coronations/P02-08_Bokassa_Diamond_Crown.png,301,301,Yes
+P02-09,Loose Diamond,Props/Casinos_and_Coronations/P02-09_Loose_Diamond.png,278,215,Yes
+P02-10,Diamond Gifts,Props/Casinos_and_Coronations/P02-10_Diamond_Gifts.png,313,255,Yes
+P02-11,Diamonds Affair Newspaper,Props/Casinos_and_Coronations/P02-11_Diamonds_Affair_Newspaper.png,334,275,Yes
+P02-12,Ballot Box,Props/Casinos_and_Coronations/P02-12_Ballot_Box.png,279,276,Yes
+P03-01,Swiss Bank Exterior,Props/Frozen_Funds_and_Seizures/P03-01_Swiss_Bank_Exterior.png,344,276,Yes
+P03-02,Frozen Money Block,Props/Frozen_Funds_and_Seizures/P03-02_Frozen_Money_Block.png,314,243,Yes
+P03-03,Court Gavel,Props/Frozen_Funds_and_Seizures/P03-03_Court_Gavel.png,331,239,Yes
+P03-04,Sealed Court File,Props/Frozen_Funds_and_Seizures/P03-04_Sealed_Court_File.png,317,272,Yes
+P03-05,Haiti Earthquake Damage,Props/Frozen_Funds_and_Seizures/P03-05_Haiti_Earthquake_Damage.png,358,258,Yes
+P03-06,Earthquake Seismograph,Props/Frozen_Funds_and_Seizures/P03-06_Earthquake_Seismograph.png,312,259,Yes
+P03-07,Returned Funds Box,Props/Frozen_Funds_and_Seizures/P03-07_Returned_Funds_Box.png,339,322,Yes
+P03-08,Community Compensation,Props/Frozen_Funds_and_Seizures/P03-08_Community_Compensation.png,337,181,Yes
+P03-09,International Currency,Props/Frozen_Funds_and_Seizures/P03-09_International_Currency.png,340,229,Yes
+P03-10,Manila Palace,Props/Frozen_Funds_and_Seizures/P03-10_Manila_Palace.png,360,194,Yes
+P03-11,Justice Scales,Props/Frozen_Funds_and_Seizures/P03-11_Justice_Scales.png,351,286,Yes
+P03-12,Legal Decree,Props/Frozen_Funds_and_Seizures/P03-12_Legal_Decree.png,299,298,Yes
+P04-01,Paris Apartment Exterior,Props/Paris_Courts_and_Secret_Accounts/P04-01_Paris_Apartment_Exterior.png,294,362,Yes
+P04-02,Paris Apartment Keys,Props/Paris_Courts_and_Secret_Accounts/P04-02_Paris_Apartment_Keys.png,286,314,Yes
+P04-03,Intelligence Dossier,Props/Paris_Courts_and_Secret_Accounts/P04-03_Intelligence_Dossier.png,291,341,Yes
+P04-04,Prison Door,Props/Paris_Courts_and_Secret_Accounts/P04-04_Prison_Door.png,277,337,Yes
+P04-05,Alias Ledger,Props/Paris_Courts_and_Secret_Accounts/P04-05_Alias_Ledger.png,345,288,Yes
+P04-06,Sealed Evidence Bag,Props/Paris_Courts_and_Secret_Accounts/P04-06_Sealed_Evidence_Bag.png,333,287,Yes
+P04-07,Romanian Trial Bench,Props/Paris_Courts_and_Secret_Accounts/P04-07_Romanian_Trial_Bench.png,353,252,Yes
+P04-08,Palace of Parliament,Props/Paris_Courts_and_Secret_Accounts/P04-08_Palace_of_Parliament.png,369,211,Yes
+P04-09,Empty Bank Ledger,Props/Paris_Courts_and_Secret_Accounts/P04-09_Empty_Bank_Ledger.png,357,284,Yes
+P04-10,Bank Account Files,Props/Paris_Courts_and_Secret_Accounts/P04-10_Bank_Account_Files.png,303,327,Yes
+P04-11,Blank Alias Plaque,Props/Paris_Courts_and_Secret_Accounts/P04-11_Blank_Alias_Plaque.png,367,151,Yes
+P04-12,Salary and Coins,Props/Paris_Courts_and_Secret_Accounts/P04-12_Salary_and_Coins.png,339,238,Yes
+P05-01,French Riviera Villa,Props/Estates_and_Returns/P05-01_French_Riviera_Villa.png,351,283,Yes
+P05-02,Avenue Foch Apartments,Props/Estates_and_Returns/P05-02_Avenue_Foch_Apartments.png,313,321,Yes
+P05-03,Lake Geneva Villa,Props/Estates_and_Returns/P05-03_Lake_Geneva_Villa.png,358,281,Yes
+P05-04,Property Auction,Props/Estates_and_Returns/P05-04_Property_Auction.png,343,251,Yes
+P05-05,Heirs Collect Funds,Props/Estates_and_Returns/P05-05_Heirs_Collect_Funds.png,358,260,Yes
+P05-06,Expiring Legal Claim,Props/Estates_and_Returns/P05-06_Expiring_Legal_Claim.png,326,281,Yes
+P05-07,Family Business Group,Props/Estates_and_Returns/P05-07_Family_Business_Group.png,357,299,Yes
+P05-08,Magazine Cover,Props/Estates_and_Returns/P05-08_Magazine_Cover.png,299,308,Yes
+P05-09,Lawsuit Dossier,Props/Estates_and_Returns/P05-09_Lawsuit_Dossier.png,354,247,Yes
+P05-10,Nigerian Central Bank,Props/Estates_and_Returns/P05-10_Nigerian_Central_Bank.png,357,249,Yes
+P05-11,Cash Van,Props/Estates_and_Returns/P05-11_Cash_Van.png,343,212,Yes
+P05-12,Bank Deposit Sack,Props/Estates_and_Returns/P05-12_Bank_Deposit_Sack.png,329,279,Yes
+P06-01,VHS Tape,Props/Tapes_Trucks_and_Statues/P06-01_VHS_Tape.png,300,187,Yes
+P06-02,VHS Camera,Props/Tapes_Trucks_and_Statues/P06-02_VHS_Camera.png,304,313,Yes
+P06-03,Television Bribe Replay,Props/Tapes_Trucks_and_Statues/P06-03_Television_Bribe_Replay.png,329,294,Yes
+P06-04,Fax Machine,Props/Tapes_Trucks_and_Statues/P06-04_Fax_Machine.png,332,288,Yes
+P06-05,Handwritten Bank Note,Props/Tapes_Trucks_and_Statues/P06-05_Handwritten_Bank_Note.png,268,296,Yes
+P06-06,Cash Trailer,Props/Tapes_Trucks_and_Statues/P06-06_Cash_Trailer.png,353,155,Yes
+P06-07,Three Freight Trucks,Props/Tapes_Trucks_and_Statues/P06-07_Three_Freight_Trucks.png,346,155,Yes
+P06-08,Cash Discovery,Props/Tapes_Trucks_and_Statues/P06-08_Cash_Discovery.png,341,240,Yes
+P06-09,Baghdad Palace,Props/Tapes_Trucks_and_Statues/P06-09_Baghdad_Palace.png,360,225,Yes
+P06-10,Armored Vehicle,Props/Tapes_Trucks_and_Statues/P06-10_Armored_Vehicle.png,346,192,Yes
+P06-11,Niyazov Golden Statue,Props/Tapes_Trucks_and_Statues/P06-11_Niyazov_Golden_Statue.png,221,358,Yes
+P06-12,Flip Calendar,Props/Tapes_Trucks_and_Statues/P06-12_Flip_Calendar.png,314,238,Yes
+P07-01,Tunisian Palace,Props/Exile_and_Frozen_Assets/P07-01_Tunisian_Palace.png,358,246,Yes
+P07-02,Private Jet,Props/Exile_and_Frozen_Assets/P07-02_Private_Jet.png,332,130,Yes
+P07-03,Luxury Yacht,Props/Exile_and_Frozen_Assets/P07-03_Luxury_Yacht.png,347,207,Yes
+P07-04,Canadian House,Props/Exile_and_Frozen_Assets/P07-04_Canadian_House.png,355,241,Yes
+P07-05,Locked Vault,Props/Exile_and_Frozen_Assets/P07-05_Locked_Vault.png,282,284,Yes
+P07-06,Frozen Court Files,Props/Exile_and_Frozen_Assets/P07-06_Frozen_Court_Files.png,307,251,Yes
+P07-07,Defense Attorney,Props/Exile_and_Frozen_Assets/P07-07_Defense_Attorney.png,267,338,Yes
+P07-08,Steel Coils,Props/Exile_and_Frozen_Assets/P07-08_Steel_Coils.png,353,265,Yes
+P07-09,Oil Pump and Barrel,Props/Exile_and_Frozen_Assets/P07-09_Oil_Pump_and_Barrel.png,320,254,Yes
+P07-10,Euroclear Office,Props/Exile_and_Frozen_Assets/P07-10_Euroclear_Office.png,336,324,Yes
+P07-11,Rival Government Podiums,Props/Exile_and_Frozen_Assets/P07-11_Rival_Government_Podiums.png,600,399,Yes
+P07-12,Frozen Funds Leak,Props/Exile_and_Frozen_Assets/P07-12_Frozen_Funds_Leak.png,309,267,Yes
+P08-01,Mezhyhirya Estate,Props/Gold_Bread_Cash_and_Flights/P08-01_Mezhyhirya_Estate.png,358,253,Yes
+P08-02,Private Zoo,Props/Gold_Bread_Cash_and_Flights/P08-02_Private_Zoo.png,339,275,Yes
+P08-03,Galleon Restaurant,Props/Gold_Bread_Cash_and_Flights/P08-03_Galleon_Restaurant.png,360,279,Yes
+P08-04,Gold Bread Loaf,Props/Gold_Bread_Cash_and_Flights/P08-04_Gold_Bread_Loaf.png,314,219,Yes
+P08-05,Open Cash Suitcase,Props/Gold_Bread_Cash_and_Flights/P08-05_Open_Cash_Suitcase.png,339,324,Yes
+P08-06,Stacked Briefcases,Props/Gold_Bread_Cash_and_Flights/P08-06_Stacked_Briefcases.png,326,284,Yes
+P08-07,Reform Centre,Props/Gold_Bread_Cash_and_Flights/P08-07_Reform_Centre.png,363,254,Yes
+P08-08,Strapped Cash Pallet,Props/Gold_Bread_Cash_and_Flights/P08-08_Strapped_Cash_Pallet.png,358,247,Yes
+P08-09,Cargo Jet,Props/Gold_Bread_Cash_and_Flights/P08-09_Cargo_Jet.png,364,142,Yes
+P08-10,Moscow Luxury Towers,Props/Gold_Bread_Cash_and_Flights/P08-10_Moscow_Luxury_Towers.png,368,295,Yes
+P08-11,Terminal Cash Pallet,Props/Gold_Bread_Cash_and_Flights/P08-11_Terminal_Cash_Pallet.png,345,297,Yes
+P08-12,Evidence Board,Props/Gold_Bread_Cash_and_Flights/P08-12_Evidence_Board.png,348,267,Yes
+B01-01,Bank Vault Interior,Backgrounds/B01-01_Bank_Vault_Interior.png,960,540,No
+B01-02,European Tax Office,Backgrounds/B01-02_European_Tax_Office.png,960,540,No
+B01-03,Havana Casino Lobby,Backgrounds/B01-03_Havana_Casino_Lobby.png,960,540,No
+B01-04,Coronation Hall,Backgrounds/B01-04_Coronation_Hall.png,960,540,No
+B02-01,Swiss Courtroom,Backgrounds/B02-01_Swiss_Courtroom.png,960,540,No
+B02-02,Manila Palace Courtyard,Backgrounds/B02-02_Manila_Palace_Courtyard.png,960,540,No
+B02-03,Paris Apartment Street,Backgrounds/B02-03_Paris_Apartment_Street.png,960,540,No
+B02-04,Bucharest Parliament Square,Backgrounds/B02-04_Bucharest_Parliament_Square.png,960,540,No
+B03-01,Bank Records Archive,Backgrounds/B03-01_Bank_Records_Archive.png,960,540,No
+B03-02,Lake Geneva Estate,Backgrounds/B03-02_Lake_Geneva_Estate.png,960,540,No
+B03-03,1990s TV Studio,Backgrounds/B03-03_1990s_TV_Studio.png,960,540,No
+B03-04,Central Bank Loading Court,Backgrounds/B03-04_Central_Bank_Loading_Court.png,960,540,No
+B04-01,Ashgabat Square,Backgrounds/B04-01_Ashgabat_Square.png,960,540,No
+B04-02,Tunisian Waterfront,Backgrounds/B04-02_Tunisian_Waterfront.png,960,540,No
+B04-03,Belgian Office District,Backgrounds/B04-03_Belgian_Office_District.png,960,540,No
+B04-04,Mezhyhirya Garden,Backgrounds/B04-04_Mezhyhirya_Garden.png,960,540,No
+B05-01,Khartoum Residence Courtyard,Backgrounds/B05-01_Khartoum_Residence_Courtyard.png,960,540,No
+B05-02,Damascus Airport Apron,Backgrounds/B05-02_Damascus_Airport_Apron.png,960,540,No
+B05-03,Moscow Apartment Boulevard,Backgrounds/B05-03_Moscow_Apartment_Boulevard.png,960,540,No
+B05-04,Evidence Room,Backgrounds/B05-04_Evidence_Room.png,960,540,No
+C01-01,Adolf Hitler,Characters/C01-01_Adolf_Hitler.png,208,490,Yes
+C01-02,Fulgencio Batista,Characters/C01-02_Fulgencio_Batista.png,253,490,Yes
+C01-03,Jean-Bédel Bokassa,Characters/C01-03_Jean_Bedel_Bokassa.png,416,506,Yes
+C01-04,Jean-Claude Duvalier,Characters/C01-04_Jean_Claude_Duvalier.png,209,497,Yes
+C01-05,Ferdinand Marcos,Characters/C01-05_Ferdinand_Marcos.png,240,501,Yes
+C01-06,Manuel Noriega,Characters/C01-06_Manuel_Noriega.png,247,489,Yes
+C02-01,Nicolae Ceaușescu,Characters/C02-01_Nicolae_Ceausescu.png,232,505,Yes
+C02-02,Augusto Pinochet,Characters/C02-02_Augusto_Pinochet.png,288,512,Yes
+C02-03,Mobutu Sese Seko,Characters/C02-03_Mobutu_Sese_Seko.png,277,512,Yes
+C02-04,Suharto,Characters/C02-04_Suharto.png,262,507,Yes
+C02-05,Sani Abacha,Characters/C02-05_Sani_Abacha.png,278,505,Yes
+C02-06,Vladimiro Montesinos,Characters/C02-06_Vladimiro_Montesinos.png,315,486,Yes
+C03-01,Saddam Hussein,Characters/C03-01_Saddam_Hussein.png,245,503,Yes
+C03-02,Saparmurat Niyazov,Characters/C03-02_Saparmurat_Niyazov.png,315,504,Yes
+C03-03,Zine El Abidine Ben Ali,Characters/C03-03_Zine_El_Abidine_Ben_Ali.png,323,505,Yes
+C03-04,Hosni Mubarak,Characters/C03-04_Hosni_Mubarak.png,261,502,Yes
+C03-05,Muammar Gaddafi,Characters/C03-05_Muammar_Gaddafi.png,271,504,Yes
+C03-06,Viktor Yanukovych,Characters/C03-06_Viktor_Yanukovych.png,289,508,Yes
+C04-01,Omar al-Bashir,Characters/C04-01_Omar_al_Bashir.png,350,501,Yes
+C04-02,Bashar al-Assad,Characters/C04-02_Bashar_al_Assad.png,189,504,Yes
+C04-03,Imelda Marcos,Characters/C04-03_Imelda_Marcos.png,278,508,Yes
+C04-04,Elena Ceaușescu,Characters/C04-04_Elena_Ceausescu.png,185,512,Yes
+C04-05,Qusay Hussein,Characters/C04-05_Qusay_Hussein.png,199,511,Yes
+C04-06,Finance Investigator,Characters/C04-06_Finance_Investigator.png,271,504,Yes
+C05-01,Rafael Trujillo,Characters/C05-01_Rafael_Trujillo.png,242,496,Yes
+C05-02,Valéry Giscard d’Estaing,Characters/C05-02_Valery_Giscard_dEstaing.png,187,498,Yes
+C05-03,Alberto Fujimori,Characters/C05-03_Alberto_Fujimori.png,232,493,Yes
+C05-04,Leïla Trabelsi,Characters/C05-04_Leila_Trabelsi.png,197,506,Yes
+C05-05,Ahmed Ezz,Characters/C05-05_Ahmed_Ezz.png,239,503,Yes
+C05-06,Ferdinand Marcos Jr.,Characters/C05-06_Ferdinand_Marcos_Jr.png,280,502,Yes
+B00,Plain Light Blue Stage,Backgrounds/B00_Plain_Light_Blue_Stage.png,960,540,No
+T01,Adolf Hitler,Graphics/Chapter_Titles/T01_Adolf_Hitler.png,1230,200,Yes
+T02,Fulgencio Batista,Graphics/Chapter_Titles/T02_Fulgencio_Batista.png,1230,200,Yes
+T03,Jean-Bédel Bokassa,Graphics/Chapter_Titles/T03_Jean_Bedel_Bokassa.png,1230,200,Yes
+T04,Jean-Claude Duvalier,Graphics/Chapter_Titles/T04_Jean_Claude_Duvalier.png,1230,200,Yes
+T05,Ferdinand Marcos,Graphics/Chapter_Titles/T05_Ferdinand_Marcos.png,1230,200,Yes
+T06,Manuel Noriega,Graphics/Chapter_Titles/T06_Manuel_Noriega.png,1230,200,Yes
+T07,Nicolae Ceaușescu,Graphics/Chapter_Titles/T07_Nicolae_Ceausescu.png,1230,200,Yes
+T08,Augusto Pinochet,Graphics/Chapter_Titles/T08_Augusto_Pinochet.png,1230,200,Yes
+T09,Mobutu Sese Seko,Graphics/Chapter_Titles/T09_Mobutu_Sese_Seko.png,1230,200,Yes
+T10,Suharto,Graphics/Chapter_Titles/T10_Suharto.png,1230,200,Yes
+T11,Sani Abacha,Graphics/Chapter_Titles/T11_Sani_Abacha.png,1230,200,Yes
+T12,Vladimiro Montesinos,Graphics/Chapter_Titles/T12_Vladimiro_Montesinos.png,1230,200,Yes
+T13,Saddam Hussein,Graphics/Chapter_Titles/T13_Saddam_Hussein.png,1230,200,Yes
+T14,Saparmurat Niyazov,Graphics/Chapter_Titles/T14_Saparmurat_Niyazov.png,1230,200,Yes
+T15,Zine El Abidine Ben Ali,Graphics/Chapter_Titles/T15_Zine_El_Abidine_Ben_Ali.png,1230,200,Yes
+T16,Hosni Mubarak,Graphics/Chapter_Titles/T16_Hosni_Mubarak.png,1230,200,Yes
+T17,Muammar Gaddafi,Graphics/Chapter_Titles/T17_Muammar_Gaddafi.png,1230,200,Yes
+T18,Viktor Yanukovych,Graphics/Chapter_Titles/T18_Viktor_Yanukovych.png,1230,200,Yes
+T19,Omar al-Bashir,Graphics/Chapter_Titles/T19_Omar_al_Bashir.png,1230,200,Yes
+T20,Bashar al-Assad,Graphics/Chapter_Titles/T20_Bashar_al_Assad.png,1230,200,Yes
+G00-01,≈ 1%,Graphics/Number_and_Text_Cards/G00-01_1.png,820,217,Yes
+G00-02,≈ 99%,Graphics/Number_and_Text_Cards/G00-02_99.png,820,217,Yes
+G01-01,10 million+ copies,Graphics/Number_and_Text_Cards/G01-01_10_million_copies.png,820,217,Yes
+G01-02,"400,000+ Reichsmarks",Graphics/Number_and_Text_Cards/G01-02_400_000_Reichsmarks.png,820,217,Yes
+G01-03,31 December 2015,Graphics/Number_and_Text_Cards/G01-03_31_December_2015.png,820,217,Yes
+G02-01,$1 million+,Graphics/Number_and_Text_Cards/G02-01_1_million.png,820,217,Yes
+G02-02,$300 million+,Graphics/Number_and_Text_Cards/G02-02_300_million.png,820,217,Yes
+G02-03,Up to $700 million,Graphics/Number_and_Text_Cards/G02-03_Up_to_700_million.png,820,217,Yes
+G03-01,≈ $20 million,Graphics/Number_and_Text_Cards/G03-01_20_million.png,820,217,Yes
+G03-02,≈ $2 million,Graphics/Number_and_Text_Cards/G03-02_2_million.png,820,217,Yes
+G03-03,138 carats,Graphics/Number_and_Text_Cards/G03-03_138_carats.png,820,217,Yes
+G04-01,$5.7 million,Graphics/Number_and_Text_Cards/G04-01_5_7_million.png,820,217,Yes
+G04-02,24 years,Graphics/Number_and_Text_Cards/G04-02_24_years.png,820,217,Yes
+G04-03,Lex Duvalier,Graphics/Number_and_Text_Cards/G04-03_Lex_Duvalier.png,820,217,Yes
+G05-01,$5–10 billion,Graphics/Number_and_Text_Cards/G05-01_510_billion.png,820,217,Yes
+G05-02,$658 million,Graphics/Number_and_Text_Cards/G05-02_658_million.png,820,217,Yes
+G05-03,$29 million,Graphics/Number_and_Text_Cards/G05-03_29_million.png,820,217,Yes
+G05-04,₱170 billion,Graphics/Number_and_Text_Cards/G05-04_170_billion.png,820,217,Yes
+G05-05,₱10 billion,Graphics/Number_and_Text_Cards/G05-05_10_billion.png,820,217,Yes
+G06-01,3 Paris apartments,Graphics/Number_and_Text_Cards/G06-01_3_Paris_apartments.png,820,217,Yes
+G06-02,€2.3 million,Graphics/Number_and_Text_Cards/G06-02_2_3_million.png,820,217,Yes
+G06-03,€1 million,Graphics/Number_and_Text_Cards/G06-03_1_million.png,820,217,Yes
+G07-01,≈ $1 billion,Graphics/Number_and_Text_Cards/G07-01_1_billion.png,820,217,Yes
+G07-02,2008 committee finding,Graphics/Number_and_Text_Cards/G07-02_2008_committee_finding.png,820,217,Yes
+G08-01,≈ 125 accounts,Graphics/Number_and_Text_Cards/G08-01_125_accounts.png,820,217,Yes
+G08-02,$21 million,Graphics/Number_and_Text_Cards/G08-02_21_million.png,820,217,Yes
+G08-03,$16 million,Graphics/Number_and_Text_Cards/G08-03_16_million.png,820,217,Yes
+G08-04,$16 million,Graphics/Number_and_Text_Cards/G08-04_16_million.png,820,217,Yes
+G09-01,$4–5 billion,Graphics/Number_and_Text_Cards/G09-01_45_billion.png,820,217,Yes
+G09-02,CHF 3.1 million,Graphics/Number_and_Text_Cards/G09-02_CHF_3_1_million.png,820,217,Yes
+G09-03,CHF 7.7 million,Graphics/Number_and_Text_Cards/G09-03_CHF_7_7_million.png,820,217,Yes
+G10-01,$15–35 billion,Graphics/Number_and_Text_Cards/G10-01_1535_billion.png,820,217,Yes
+G10-02,$106 million,Graphics/Number_and_Text_Cards/G10-02_106_million.png,820,217,Yes
+G10-03,Award reversed,Graphics/Number_and_Text_Cards/G10-03_Award_reversed.png,820,217,Yes
+G10-04,≈ $325 million,Graphics/Number_and_Text_Cards/G10-04_325_million.png,820,217,Yes
+G11-01,$2–5 billion,Graphics/Number_and_Text_Cards/G11-01_25_billion.png,820,217,Yes
+G11-02,$750 million,Graphics/Number_and_Text_Cards/G11-02_750_million.png,820,217,Yes
+G11-03,≈ $700 million,Graphics/Number_and_Text_Cards/G11-03_700_million.png,820,217,Yes
+G11-04,$227 million,Graphics/Number_and_Text_Cards/G11-04_227_million.png,820,217,Yes
+G11-05,$322 million,Graphics/Number_and_Text_Cards/G11-05_322_million.png,820,217,Yes
+G11-06,$311 million,Graphics/Number_and_Text_Cards/G11-06_311_million.png,820,217,Yes
+G11-07,≈ $3.6 billion,Graphics/Number_and_Text_Cards/G11-07_3_6_billion.png,820,217,Yes
+G12-01,$200 million+,Graphics/Number_and_Text_Cards/G12-01_200_million.png,820,217,Yes
+G12-02,$77.5 million,Graphics/Number_and_Text_Cards/G12-02_77_5_million.png,820,217,Yes
+G12-03,$25 million,Graphics/Number_and_Text_Cards/G12-03_25_million.png,820,217,Yes
+G12-04,$8.5 million,Graphics/Number_and_Text_Cards/G12-04_8_5_million.png,820,217,Yes
+G13-01,≈ $920 million,Graphics/Number_and_Text_Cards/G13-01_920_million.png,820,217,Yes
+G13-02,Up to €100 million,Graphics/Number_and_Text_Cards/G13-02_Up_to_100_million.png,820,217,Yes
+G13-03,≈ $650 million,Graphics/Number_and_Text_Cards/G13-03_650_million.png,820,217,Yes
+G13-04,$100M + €90M,Graphics/Number_and_Text_Cards/G13-04_100M_90M.png,820,217,Yes
+G13-05,≈ $132 million,Graphics/Number_and_Text_Cards/G13-05_132_million.png,820,217,Yes
+G14-01,≈ $3 billion,Graphics/Number_and_Text_Cards/G14-01_3_billion.png,820,217,Yes
+G14-02,≈ $2 billion,Graphics/Number_and_Text_Cards/G14-02_2_billion.png,820,217,Yes
+G14-03,Outcome unclear,Graphics/Number_and_Text_Cards/G14-03_Outcome_unclear.png,820,217,Yes
+G15-01,≈ $13 billion,Graphics/Number_and_Text_Cards/G15-01_13_billion.png,820,217,Yes
+G15-02,≈ CHF 60 million,Graphics/Number_and_Text_Cards/G15-02_CHF_60_million.png,820,217,Yes
+G15-03,$28.8 million,Graphics/Number_and_Text_Cards/G15-03_28_8_million.png,820,217,Yes
+G16-01,≈ CHF 700 million,Graphics/Number_and_Text_Cards/G16-01_CHF_700_million.png,820,217,Yes
+G16-02,Freeze lifted,Graphics/Number_and_Text_Cards/G16-02_Freeze_lifted.png,820,217,Yes
+G16-03,CHF 32 million,Graphics/Number_and_Text_Cards/G16-03_CHF_32_million.png,820,217,Yes
+G17-01,$68 billion+,Graphics/Number_and_Text_Cards/G17-01_68_billion.png,820,217,Yes
+G17-02,≈ €16 billion,Graphics/Number_and_Text_Cards/G17-02_16_billion.png,820,217,Yes
+G17-03,≈ €10 billion,Graphics/Number_and_Text_Cards/G17-03_10_billion.png,820,217,Yes
+G18-01,Up to $40 billion,Graphics/Number_and_Text_Cards/G18-01_Up_to_40_billion.png,820,217,Yes
+G18-02,$1.5 billion,Graphics/Number_and_Text_Cards/G18-02_1_5_billion.png,820,217,Yes
+G18-03,Gold loaf missing,Graphics/Number_and_Text_Cards/G18-03_Gold_loaf_missing.png,820,217,Yes
+G19-01,≈ €6.9 million,Graphics/Number_and_Text_Cards/G19-01_6_9_million.png,820,217,Yes
+G19-02,"$351,000",Graphics/Number_and_Text_Cards/G19-02_351_000.png,820,217,Yes
+G19-03,$90 million,Graphics/Number_and_Text_Cards/G19-03_90_million.png,820,217,Yes
+G19-04,2 years,Graphics/Number_and_Text_Cards/G19-04_2_years.png,820,217,Yes
+G20-01,21 flights,Graphics/Number_and_Text_Cards/G20-01_21_flights.png,820,217,Yes
+G20-02,≈ $250 million,Graphics/Number_and_Text_Cards/G20-02_250_million.png,820,217,Yes
+G20-03,20+ apartments,Graphics/Number_and_Text_Cards/G20-03_20_apartments.png,820,217,Yes
+G21-01,Frozen assets,Graphics/Number_and_Text_Cards/G21-01_Frozen_assets.png,820,217,Yes
+G21-02,Time limits,Graphics/Number_and_Text_Cards/G21-02_Time_limits.png,820,217,Yes
+R02,Batista’s exile itinerary,Graphics/Route_Diagrams/R02_Batistas_exile_itinerary.png,1040,330,Yes
+R04,Duvalier family funds frozen in Switzerland,Graphics/Route_Diagrams/R04_Duvalier_family_funds_frozen_in_Switzerland.png,1040,330,Yes
+R05,Return of Marcos-linked deposits,Graphics/Route_Diagrams/R05_Return_of_Marcos_linked_deposits.png,1040,330,Yes
+R06,Noriega’s prison and trial locations,Graphics/Route_Diagrams/R06_Noriegas_prison_and_trial_locations.png,1040,330,Yes
+R08,Riggs Bank account investigation,Graphics/Route_Diagrams/R08_Riggs_Bank_account_investigation.png,1040,330,Yes
+R09,Frozen Swiss funds later released to heirs,Graphics/Route_Diagrams/R09_Frozen_Swiss_funds_later_released_to_heirs.png,1040,330,Yes
+R11,Abacha-linked asset recoveries,Graphics/Route_Diagrams/R11_Abacha_linked_asset_recoveries.png,1040,330,Yes
+R12,Swiss returns of Montesinos-linked assets,Graphics/Route_Diagrams/R12_Swiss_returns_of_Montesinos_linked_assets.png,1040,330,Yes
+R14,Reported location of the overseas fund,Graphics/Route_Diagrams/R14_Reported_location_of_the_overseas_fund.png,1040,330,Yes
+R15,Ben Ali’s 2011 flight into exile,Graphics/Route_Diagrams/R15_Ben_Alis_2011_flight_into_exile.png,1040,330,Yes
+R16,Part of the frozen assets was returned,Graphics/Route_Diagrams/R16_Part_of_the_frozen_assets_was_returned.png,1040,330,Yes
+R17,Assets held at Euroclear,Graphics/Route_Diagrams/R17_Assets_held_at_Euroclear.png,1040,330,Yes
+R19,Cash transfer described by Bashir in court,Graphics/Route_Diagrams/R19_Cash_transfer_described_by_Bashir_in_court.png,1040,330,Yes
+R20,Reported cash flights before Assad’s exile,Graphics/Route_Diagrams/R20_Reported_cash_flights_before_Assads_exile.png,1040,330,Yes
+S00,Estimated share returned,Graphics/Charts/S00_Estimated_share_returned.png,1060,360,Yes

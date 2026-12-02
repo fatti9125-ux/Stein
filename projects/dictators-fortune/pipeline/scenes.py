@@ -143,9 +143,9 @@ scene('Suharto Indonesia 1998', ('Indonesia', '1998'), [PA('A-P-suharto')],
        [Tx('"most corrupt leader in modern history"', 'most corrupt leader', size=40)]])
 scene('His family controlled', ('Indonesia', '1999'), [PA('A-P-suharto')],
       [[E('I-family', None, 'family businesses', h=190), E('I-document', 'Time magazine reported', 'TIME, 1999', h=190), Nm(15, 'still had $15 billion', pre='$', suf='B', cap='still held')]])
-scene('Suharto sued', ('Indonesia', '2007 – 2015'), [],
-      [[E('I-gavel', None, 'sued for $27B', h=200), Nm(106, '$106 million', pre='$', suf='M', cap='TIME to pay, 2007'), X('reversed itself')],
-       [Nm(325, 'about $325 million', pre='$', suf='M', cap='charity repays, 2015')]])
+scene('Suharto sued', ('Indonesia', '2007 – 2015'), [PA('A-P-suharto')],
+      [[E('H-P05-09', None, 'sued for $27B', h=220), E('H-P05-08', 'Supreme Court ordered Time', 'TIME to pay', h=230), Nm(106, '$106 million', pre='$', suf='M', cap='2007'), X('reversed itself')],
+       [E('H-P03-11', 'court reversed itself', 'reversed, 2009', h=210), E('H-P01-12', 'Supersemar', 'his charity', h=220), Nm(325, 'about $325 million', pre='$', suf='M', cap='repays, 2015')]])
 scene('Suharto never went to prison', ('Indonesia', '2008'), [PA('A-P-suharto')],
       [[E('I-bars', None, 'prison', h=220), X('too ill'), Tx('died 2008', 'he died in 2008', size=44)]])
 

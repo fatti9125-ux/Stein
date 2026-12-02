@@ -27,6 +27,12 @@ for i, (s, head, anchors, rows, extra, kw) in enumerate(SPECS):
     parts = _split(s, e, rows, extra)
     splits += len(parts) - 1
     for k, (ps, pe, prs, pex) in enumerate(parts):
-        anc = anchors if k == 0 else [dict(a, cue=None) for a in anchors]
+        anc = []
+        for a in anchors:
+            if a.get('side') == 'R' and a.get('cue'):
+                ta = _t(a, s)
+                if ta >= pe - 0.3: continue
+                anc.append(a if ps <= ta else dict(a, cue=None))
+            else: anc.append(a if k == 0 else dict(a, cue=None))
         _scene(ps, head, anc, prs, pex, **kw)
 print('auto-split added', splits, 'compositions')

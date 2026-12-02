@@ -118,7 +118,9 @@ def scene(cue, head=('', '', ''), anchors=(), rows=(), extra=(), z=None, out_pre
             L = LIB[a['a']]; ah = min(a.get('h', AH), 640 * L['h'] / L['w']); aw = ah * L['w'] / L['h']
             obst.append([a['x'] - aw / 2 + 30, AY - AH + 30, a['x'] + aw / 2, 1080])
     for sp in extra:
-        if sp['kind'] in ('bub', 'think'): obst.append([sp['x'] - 10, sp['y'] - 10, sp['x'] + sp['w'] + 10, sp['y'] + sp['h'] + 10])
+        if sp['kind'] in ('bub', 'think'):
+            obst.append([sp['x'] - 10, sp['y'] - 10, sp['x'] + sp['w'] + 10, sp['y'] + sp['h'] + 10])
+            obst.append([min(sp['x'], sp['tx']) - 10, sp['y'], sp['x'] + 260, max(sp['y'] + sp['h'], sp['ty']) + 10])   # keep the tail clear too
         if sp['kind'] == 'raw' and sp['d'].get('a') == 'G06-01': obst.append([1600, 995, 1800, 1080])
     def numtxt(sp):
         if sp['frm'] is not None and sp['frm'] == sp['to']: return f"{sp['pre']}{sp['to']}{sp['suf']}"
