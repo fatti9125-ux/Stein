@@ -47,7 +47,59 @@ Helpers for every rule below are in `examples/popes_style_helpers.py`.
 **Anchor**
 - Big and waist-up at the left, about 85–100 % of frame height, staying through the chapter.
 - Their mood changes by **pose swaps** in the same spot: angry (red face), sick (green, thermometer), shocked, pointing, arms out, crossed arms, costume changes.
-- Ask the pack for these poses. Only if one is missing, use `tint:'red'` or `tint:'green'` on the same drawing.
+- Ask the pack for these poses. If angry or sick is missing, make it with `scripts/make_mood_variants.py` (below). `tint:'red'`/`'green'` is the last resort.
+
+**Character changes (frame by frame, all 141 clips; strips in `references/popes/changes/`)**
+
+Every change to a character is a **swap to a separately drawn picture on one frame**. Nothing fades, wipes, morphs or "drops" colour onto the face. Each strip below is every frame at 30 fps.
+
+1. **Face goes red (angry).**
+   - What happens: a one-frame swap to an angry drawing (`strip_014_6.jpg` f193→f194, `strip_018_0.jpg`).
+   - The skin (face, neck, ears, bare hands) is a **flat coral red `#F65A5A`**. Line art, hair, clothes and eyes stay as drawn.
+   - The angry pose usually differs too: brows angled, mouth open shouting, often a pointing arm. It can sit a little off the old spot.
+   - The face stays red for the whole beat, then swaps back on one frame.
+   - Engine: `mood_swap(a, t0, t_angry, t_back, 'angry')`.
+2. **Face goes green (sick).**
+   - What happens: a one-frame swap of **every sick character at once** (`strip_006_697.jpg` f208→f209: the pope and Cesare together). It lands on the word ("sick", "fever"), with the header already reading "A few days later".
+   - Skin is a **flat pale sage `#B4DCB4`** (up to `#CCDCA4`). Sweat drops, a thermometer in the mouth and droopy eyes are part of the drawing. A big thermometer prop cuts in on the same frame.
+   - **Recovery** is another one-frame swap back to the normal drawing (Cesare at f237→f238), on "survived".
+   - Engine: `mood_swap(..., mood='sick')`.
+3. **Push-in on the anchor** (`strip_006_zoom.jpg`).
+   - What happens: after a cut to a closer drawing, the anchor **scales up by about 1.0 → 1.29 over 0.27 s**, eased in and out.
+   - It moves on twos (15 fps steps). The measured heights were 472 → 492 → 540 → 588 → 609 px.
+   - Engine: `push_in(item, t, 1.28)`. Use it at most once a chapter, on the worst moment.
+4. **Bed poses** (sitting up sick ↔ lying down, asleep or dead): `strip_057_35.jpg`, `strip_045_45.jpg`, `strip_072_4.jpg`.
+   - The two bed pictures are **different drawings**, often a different bed and angle. The sitting one is 3/4 view with a yellow blanket and a cane; the lying one is a side view or a red bed.
+   - The swap: the old bed cuts out, the stage stays **empty for 1–3 frames (0.03–0.1 s)** while the portrait inset stays, then the new bed cuts in. The new bed usually sits a little lower or left and is a little bigger.
+   - The header date line changes on the same cut ("Early 1513" → "February 21 1513").
+   - Engine: `bed_swap(old_item, new_asset, t, gap=0.07)`. The reverse (lying → sitting up) is the same move.
+5. **Empty bed, then filled** (`strip_132_108.jpg`).
+   - The empty bed is placed first, on "in bed". On the key word it is replaced, on one frame, by the drawing of the character lying in it, with stroke or dizzy lines drawn in. The text ("a stroke?") cuts in on the same frame.
+   - Engine: `empty_bed_then_fill`.
+6. **Same body, new state** (`strip_099_112.jpg`). Robed corpses become stripped corpses on one frame, in exactly the same place.
+7. **Prop to costume** (`strip_026_87.jpg`).
+   - The tiara appears small at the pointing hand, then grows and flies toward the head over 10 frames (0.33 s).
+   - On the frame it arrives, the prop vanishes and the anchor swaps to the next pose already wearing it (arms out, smiling).
+   - Engine: `prop_to_pose`.
+8. **Make room** (`strip_045_2.jpg`, `strip_099_127.jpg`). Items already on screen slide and shrink to new spots over 0.2–0.27 s, on twos, rather than cutting.
+   - Engine: `reflow(items, t, {i: (dx, dy, scale)})` adds to `mv`.
+9. **Second character with a door** (`strip_132_12.jpg`). The figure and its doorway rise together from the bottom edge, with overshoot, over about 5 frames (`in:'rise'`).
+
+**Making mood drawings when the pack has none.** Run this for each anchor that needs a mood:
+
+```bash
+python3 scripts/make_mood_variants.py editor/assets/<id>.webp editor/assets --lib=editor/library.json
+```
+
+- It writes `<id>@angry.webp` and `<id>@sick.webp` and registers them in the library.
+- It samples the drawing's own skin colour in the head area and recolours only the pixels close to it, keeping light shading. Clothes, wood and gold of a similar hue stay as drawn.
+- Look at every result:
+  - lower `--tol` if hair or clothes turned colour (warm grey hair can);
+  - raise `--tol` if the face is patchy.
+- Then use `anchor(a, t, mood='angry')` or `mood_swap(...)`. Test sheet: `references/popes/changes/mood_variants_test.jpg`.
+- Pose drawings (shouting, sweating, thermometer) from the user are still better than a recolour. Ask for them in the asset request.
+
+**Exits are hard cuts.** In profile B, set `cutOut:1` on everything that leaves; the engine otherwise fades and shrinks over 0.22 s, which the clips never do. The helpers set it.
 
 **Supporting characters**
 - 0–2 at a time, at 50–70 % of the anchor's height. They **rise from the bottom edge** (`in:'rise'`) or slide in from the right, facing the anchor.
@@ -82,7 +134,12 @@ Helpers for every rule below are in `examples/popes_style_helpers.py`.
 - Dizzy stars and sweat drops on reactions.
 
 **Recurring beats**
-- **Death:** bed, then a date in the header, then "aged NN", then competing accounts (white figure plus poison bottle), then a tomb.
+- **Death:**
+  1. Sick in bed: the sitting-up drawing, green face.
+  2. `bed_swap` to the lying drawing, with the date in the header.
+  3. "aged NN" fades in.
+  4. Competing accounts: white figure plus poison bottle.
+  5. A tomb.
 - **Mid-video:** like and subscribe icons while the anchor gives a thumbs-up.
 - **Ending:** the carousel to the next subject.
 
@@ -95,7 +152,14 @@ Helpers for every rule below are in `examples/popes_style_helpers.py`.
 | Text fade and slide | `in:'fade'` | 0.1 s, 40 px |
 | Prop flies and grows | `in:'grow'` | 0.27 s |
 | Shrink a map or painting into a corner inset | `mv:'t,dx,dy,0.5'` | 0.27 s; keep it there |
-| Icons, pose swaps and exits | — | one frame, hard cut |
+| Make room: items slide and shrink aside | `reflow` → `mv` | 0.2–0.27 s, on twos |
+| Push-in on the anchor | `push_in` → `mv` (scale 1.28) | 0.27 s, eased in and out, on twos |
+| Prop flies from hand to head, then costume swap | `prop_to_pose` | 0.33 s, then one frame |
+| Mood swap (red or green face) | `mood_swap` | one frame, in and back |
+| Bed pose change | `bed_swap` | out, 1–3 blank frames, in |
+| Icons, pose swaps and exits | `cutOut:1` | one frame, hard cut |
+
+All motion in the clips steps **on twos (15 fps)**, so the 15 fps render matches.
 
 **Pacing**
 - **About 1 event per second.** The median gap is 0.97 s (p25–p75: 0.63–1.51 s).
@@ -338,7 +402,8 @@ scene('script phrase that starts the beat', ('Subject', 'date / place', 'context
 
 ## Good judgment calls
 - **Asset request for profile B.** Ask the pack for:
-  - a **pose set per main character**: neutral, angry, shocked, sick, pointing, arms out, and each costume stage;
+  - a **pose set per main character**: neutral, angry (red face, shouting), shocked, sick (green face, sweat, thermometer), pointing, arms out, and each costume stage;
+  - **bed drawings per character who falls ill or dies**: sitting up sick in bed, and lying in bed (asleep or dead), plus an empty bed;
   - a **head-and-shoulders bust** per chapter subject for the carousel;
   - the **narrator/historian**, the **plain white figure**, small crowd, clergy and soldier rows;
   - a bed, a tomb and a quote-card parchment.
@@ -366,14 +431,18 @@ scene('script phrase that starts the beat', ('Subject', 'date / place', 'context
   - **`photo` options:** `frame:1` for a framed painting, `oval:1` for a soft oval.
   - **Scenes:** `ch.small:1` for profile B's small header with the corner bust.
   - **`index` scenes:** `tw`, `th`, `gx`, `gy`, `fs` and `zmax` for wide portrait grids.
-- **`scripts/`:** library build, transcription, rough and forced alignment, capture, check sheet, mix, SFX synthesis.
+- **`scripts/`:** library build, transcription, rough and forced alignment, capture, check sheet, mix, SFX synthesis, and `make_mood_variants.py` (angry and sick recolours of a drawing).
 - **`examples/`**
   - `buffet_build_board_v3_clip_style.py`: **the current reference**;
   - the older Perseus and Buffet v2 (Vox-heavy) builders;
   - the original vox skill.
 - **`references/`**
   - two-frames-per-second contact sheets of the user's five profile A clips;
-  - **`references/popes/`**: profile B contact sheets, overviews and 30 fps motion strips.
-- **`examples/popes_style_helpers.py`:** profile B builders (slots, rise, fade text, grow, count grid, carousel, chapter opening, framed painting inset).
-- **`scripts/reference_analysis/`:** also holds `ext_popes.sh`, `psheet.py`, `pstats.py` and `ps_clip.py`, the quick pipeline for a folder of short clips (frames → sheets → pacing stats → narration sync).
+  - **`references/popes/`**: profile B contact sheets, overviews and 30 fps motion strips;
+  - **`references/popes/changes/`**: every-frame strips of the character changes (red and green faces, bed swaps, push-in, prop to costume, make-room moves).
+- **`examples/popes_style_helpers.py`:** profile B builders (slots, rise, fade text, grow, count grid, carousel, chapter opening, framed painting inset), plus the character changes: `mood_swap`, `pose_swap`, `bed_swap`, `empty_bed_then_fill`, `push_in`, `reflow` and `prop_to_pose`.
+- **`scripts/reference_analysis/`:** also holds `ext_popes.sh`, `psheet.py`, `pstats.py` and `ps_clip.py`, the quick pipeline for a folder of short clips (frames → sheets → pacing stats → narration sync), and for frame-by-frame work:
+  - `frame_events.py`: every frame of every clip diffed, with change events, frame counts and colour shifts;
+  - `fstrip.py`: every frame between two times as a labelled grid;
+  - `bbox_track.py`: a character's box per frame, to tell a swap from a scale or slide.
 - **`sfx/`:** stamp, ching, crash, ding, pop, swish, whoosh, clang, crack, splash, rewind.

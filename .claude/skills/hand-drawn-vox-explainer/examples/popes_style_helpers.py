@@ -38,10 +38,12 @@ def rise(a, t, x, h, y=1040, lab=None, ptr=0, out=None):
     return d
 
 
-def anchor(a, t, tint=None, out=None, first=False):
-    """The anchor. Swap poses by ending one drawing (out=t) and starting the next one at the same spot with noPop.
-    tint='red' or 'green' is only a fallback when the pack has no angry or sick pose."""
-    d = dict(k='img', a=a, at=t, noPop=0 if first else 1, **ANCHOR)
+def anchor(a, t, tint=None, out=None, first=False, mood=None):
+    """The anchor. Swap poses by ending one drawing (out=t) and starting the next one at the same spot with noPop;
+    exits are hard cuts (cutOut), as in the clips.
+    mood='angry'|'sick' uses the recoloured drawing '<a>@angry' / '<a>@sick' made by scripts/make_mood_variants.py.
+    tint='red'|'green' (a soft overlay on the head) is the last-resort fallback only."""
+    d = dict(k='img', a=f'{a}@{mood}' if mood else a, at=t, noPop=0 if first else 1, cutOut=1, **ANCHOR)
     if tint: d['tint'] = tint
     if out is not None: d['out'] = out
     return d
@@ -115,3 +117,73 @@ def red_x(slot, t, size=130):
 def curved_arrow(x1, y1, x2, y2, t, bend=40):
     """A curved red arrow for a transfer (money → keys, king → knights)."""
     return dict(k='arrow', x=x1, y=y1, x2=x2, y2=y2, bend=bend, color='#C8102E', at=t)
+
+
+# ---------------------------------------------------------------------------------------------
+# Character changes, from the frame-by-frame pass over all 141 clips (reference_analysis/evil_popes,
+# "Character changes"). Every one of these is a swap of separate drawings, never a fade or a wipe.
+# ---------------------------------------------------------------------------------------------
+
+def mood_swap(a, t0, t_mood, t_back=None, mood='angry', end=None, **pos):
+    """Face goes angry-red / sick-green on ONE frame at t_mood (and back on one frame at t_back).
+    Returns the base pose up to t_mood, the mood drawing from t_mood, and the base again from t_back.
+    Clips 014/018 (angry, flat #F65A5A skin) and 006 (sick, flat #B4DCB4 skin, plus sweat and a thermometer)."""
+    P = dict(ANCHOR, **pos)
+    it = [dict(k='img', a=a, at=t0, out=t_mood, noPop=1, cutOut=1, **P),
+          dict(k='img', a=f'{a}@{mood}', at=t_mood, noPop=1, cutOut=1, **P)]
+    if t_back is not None:
+        it[1]['out'] = t_back
+        it.append(dict(k='img', a=a, at=t_back, noPop=1, cutOut=1, **P))
+    if end is not None: it[-1]['out'] = end
+    return it
+
+
+def pose_swap(old, new_a, t, gap=0.0, **new_pos):
+    """End `old` (an item dict) on a hard cut at t and start drawing new_a at t+gap.
+    gap=0 for an awake pose change (toast -> pointing, sitting -> standing): same spot, one frame.
+    new_pos overrides x/y/h when the new pose sits somewhere else (the clips re-place it freely)."""
+    old['out'] = t; old['cutOut'] = 1
+    d = {k: v for k, v in old.items() if k in ('k', 'x', 'y', 'h', 'center', 'still', 'flip')}
+    d.update(a=new_a, at=round(t + gap, 2), noPop=1, cutOut=1, **new_pos)
+    return d
+
+
+def bed_swap(old, new_a, t, gap=0.07, **new_pos):
+    """Bed pose change (sitting up sick <-> lying down / dead / asleep), clips 045, 057, 072, 132.
+    The two bed drawings are different pictures (often even a different bed and angle). The old one cuts out,
+    the stage stays EMPTY for 1-3 frames (0.03-0.1 s; the portrait inset stays), then the new bed cuts in,
+    usually a little lower/left and a little bigger. Change the header date line at the same t."""
+    return pose_swap(old, new_a, t, gap=gap, **new_pos)
+
+
+def empty_bed_then_fill(bed_a, filled_a, t_bed, t_fill, x, y, h):
+    """Clip 132: the empty bed is placed first (on 'his bed'), then on the key word the same bed is replaced
+    by the drawing of the character lying in it (one frame) - optional dizzy/stroke lines are part of that drawing."""
+    return [dict(k='img', a=bed_a, x=x, y=y, h=h, at=t_bed, out=t_fill, cutOut=1, center=1),
+            dict(k='img', a=filled_a, x=x, y=y, h=h, at=t_fill, noPop=1, cutOut=1, center=1)]
+
+
+def push_in(item, t, scale=1.28, dx=0, dy=0):
+    """Clip 006: right after a cut to the sick anchor, the drawing scales up ~1.0 -> 1.29 over 0.27 s
+    (ease in-out, stepped on twos = 15 fps) to stress the moment. Adds a move to the item's mv list."""
+    mv = f'{round(t, 2)},{dx},{dy},{scale}'
+    item['mv'] = f"{item['mv']};{mv}" if item.get('mv') else mv
+    return item
+
+
+def reflow(items, t, moves):
+    """Clips 045 / 099: when a new thing needs room, items already on screen slide (and shrink) to new spots
+    over 0.2-0.27 s instead of cutting. moves = {index: (dx, dy, scale)}."""
+    for i, (dx, dy, sc) in moves.items():
+        mv = f'{round(t, 2)},{dx},{dy},{sc}'
+        items[i]['mv'] = f"{items[i]['mv']};{mv}" if items[i].get('mv') else mv
+    return items
+
+
+def prop_to_pose(prop_a, old_anchor, costume_a, t, hand_xy, head_xy, size=90):
+    """Clip 026 (tiara): the prop appears small at the hand, grows and flies to the head over ~0.33 s
+    (10 frames), and on the frame it arrives the prop disappears and the anchor swaps to the costume pose."""
+    (hx, hy), (tx, ty) = hand_xy, head_xy
+    prop = dict(k='img', a=prop_a, x=hx, y=hy, h=size, center=1, at=t, out=round(t + 0.33, 2), cutOut=1,
+                mv=f'{round(t + 0.05, 2)},{tx - hx},{ty - hy},2.2', **{'in': 'grow'})
+    return [prop, pose_swap(old_anchor, costume_a, round(t + 0.33, 2))]

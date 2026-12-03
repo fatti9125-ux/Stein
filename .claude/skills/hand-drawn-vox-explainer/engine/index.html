@@ -233,7 +233,7 @@ function anchorOf(it){if(it.k==='card'||it.k==='archive'){const L=LIB[it.a]||{w:
  if(it.k==='arrow')return [(+it.x+ +it.x2)/2,(+it.y+ +it.y2)/2];if(it.k==='bubble')return [+it.x+ +it.w/2,+it.y+ +it.h/2];if(it.k==='img'&&!it.center)return [+it.x,+it.y-(+it.h||300)/2];return [+it.x||960,+it.y||540]}
 const IN_D=0.3;
 function itemSVG(sc,it,i,tq,boil,opts){
- const outT=(it.out!=null&&it.out!=='')?+it.out:null,started=tq>=it.at-1e-6,gone=outT!=null&&tq>=outT+0.22;
+ const outT=(it.out!=null&&it.out!=='')?+it.out:null,started=tq>=it.at-1e-6,gone=outT!=null&&tq>=outT+(it.cutOut?0:0.22);
  const forced=opts.sel===i&&(!started||gone)&&it.k!=='sfx';
  if(!(started&&!gone)&&!forced)return '';
  const p=forced?5:tq-it.at;seed=(it.uid||i)*977+13;
@@ -247,7 +247,7 @@ function itemSVG(sc,it,i,tq,boil,opts){
   else if(it.in&&!['pop','rise','fade','grow'].includes(it.in)&&p<IN_D){const q=1-out3(p/IN_D),d={left:[-1300,0],right:[1300,0],up:[0,-900],down:[0,900]}[it.in]||[0,0];tf+=`translate(${d[0]*q},${d[1]*q}) `}
   const mv=parseMv(it.mv);if(mv.length){let dx=0,dy=0,sc2=1;for(const m of mv){if(tq<m.t)break;const q=inout((tq-m.t)/0.27);dx+=(m.dx-dx)*q;dy+=(m.dy-dy)*q;sc2+=(m.s-sc2)*q}
    if(dx||dy||sc2!==1)tf+=`translate(${ax+dx},${ay+dy}) scale(${sc2}) translate(${-ax},${-ay}) `}
-  if(outT!=null&&tq>=outT){const q=clamp((tq-outT)/0.22);op=1-q;tf+=`translate(${ax},${ay}) scale(${1-0.25*q}) translate(${-ax},${-ay}) `}
+  if(outT!=null&&tq>=outT&&!it.cutOut){const q=clamp((tq-outT)/0.22);op=1-q;tf+=`translate(${ax},${ay}) scale(${1-0.25*q}) translate(${-ax},${-ay}) `}
  }
  return `<g data-i="${i}" class="it"${forced?' opacity=".35"':op<1?` opacity="${op.toFixed(2)}"`:''}${tf?` transform="${tf}"`:''}>${s}</g>`}
 function header(sc){const h=sc.h||{};let s='',y=48;
@@ -354,10 +354,10 @@ const FIELDS={img:['a','lab','ptr','tint','x','y','h','flip','face','center','st
  sticker:['t','x','y','size','rot'],stamp:['t','x','y','size','rot'],text:['t','x','y','size','cls','anchor','italic','typeOn','color'],bubble:['t','x','y','w','h','tx','ty','size'],
  arrow:['x','y','x2','y2','bend','color'],loop:['x','y','rx','ry','color','sw'],hl:['x','y','w','h','rot'],xmark:['x','y','s'],sfx:['a','vol'],
  counter:['plain','pre','from','to','dec','suf','cap','x','y','size','rot','dur','color'],bars:['title','rows','x','y','w','rh','lw','max','stag'],icons:['n','cols','hi','hiAt','x','y','sz','gap','stag','a','b'],chapter:['n','t','x','y','size'],photo:['a','cap','x','y','w','gray','oval','f','frame'],think:['t','a','x','y','w','h','tx','ty','size']};
-for(const k in FIELDS)if(k!=='sfx'){FIELDS[k].push('in','mv')}
+for(const k in FIELDS)if(k!=='sfx'){FIELDS[k].push('in','mv','cutOut')}
 const NUM=new Set(['x','y','h','w','rot','size','x2','y2','bend','rx','ry','sw','s','tx','ty','vol','from','to','dec','dur','rh','lw','max','stag','n','cols','sz','gap','hiAt']);
-const BOOL=new Set(['frame','flip','center','still','stone','noPop','yellow','italic','typeOn','gray','oval','plain']);
-const NAMES={ptr:'Pointer line (px)',tint:'Tint (red/green)',frame:'Framed painting',a:'Asset',bg:'Background',t:'Text',cap:'Caption',x:'X',y:'Y',h:'Height',w:'Width',rot:'Rotate°',size:'Size',x2:'End X',y2:'End Y',bend:'Bend',rx:'Radius X',ry:'Radius Y',sw:'Stroke',s:'Size',tx:'Tail X',ty:'Tail Y',vol:'Volume',flip:'Mirror',face:'Faces',center:'Anchor centre',still:'No breathing',stone:'Stone',noPop:'No pop-in',yellow:'Yellow block',italic:'Italic',typeOn:'Type on',color:'Colour',cls:'Font',anchor:'Align',pre:'Prefix',suf:'Suffix',from:'Count from',to:'Count to',dec:'Decimals',dur:'Count time (s)',rows:'Rows (label|value|shown|colour; …)',rh:'Row height',lw:'Label width',max:'Scale max',stag:'Stagger (s)',n:'Count',cols:'Columns',hi:'Highlighted (0-based, comma)',hiAt:'Highlight at (s after appear)',sz:'Icon size',gap:'Gap',b:'Highlight icon',in:'Enters from',mv:'Make-room moves (t,dx,dy,scale; …)'};
+const BOOL=new Set(['cutOut','frame','flip','center','still','stone','noPop','yellow','italic','typeOn','gray','oval','plain']);
+const NAMES={ptr:'Pointer line (px)',tint:'Tint (red/green)',frame:'Framed painting',a:'Asset',bg:'Background',t:'Text',cap:'Caption',x:'X',y:'Y',h:'Height',w:'Width',rot:'Rotate°',size:'Size',x2:'End X',y2:'End Y',bend:'Bend',rx:'Radius X',ry:'Radius Y',sw:'Stroke',s:'Size',tx:'Tail X',ty:'Tail Y',vol:'Volume',flip:'Mirror',face:'Faces',center:'Anchor centre',still:'No breathing',stone:'Stone',noPop:'No pop-in',yellow:'Yellow block',italic:'Italic',typeOn:'Type on',color:'Colour',cls:'Font',anchor:'Align',pre:'Prefix',suf:'Suffix',from:'Count from',to:'Count to',dec:'Decimals',dur:'Count time (s)',rows:'Rows (label|value|shown|colour; …)',rh:'Row height',lw:'Label width',max:'Scale max',stag:'Stagger (s)',n:'Count',cols:'Columns',hi:'Highlighted (0-based, comma)',hiAt:'Highlight at (s after appear)',sz:'Icon size',gap:'Gap',b:'Highlight icon',in:'Enters from',mv:'Make-room moves (t,dx,dy,scale; …)',cutOut:'Hard-cut exit (1 frame)'};
 function assetOptions(cur,kind){const groups={char:'Characters',gfx:'Number cards',prop:'Food & props',fx:'Effects',bg:'Backgrounds',archive:'Archive images'};
  if(kind==='sfx')return Object.keys(SFX).map(k=>`<option ${k===cur?'selected':''}>${k}</option>`).join('');
  const want=kind==='archive'?['archive','bg']:kind==='card'?['bg']:['char','gfx','prop','fx'];

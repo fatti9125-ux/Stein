@@ -116,6 +116,32 @@ Every noun or number that gets a picture lands just before it is spoken.
 | **Pose swap** | One-frame replacement at the same spot | 1 frame |
 | **Squash and stretch gags** | A swollen body squeezes into a coffin; a statue head falls off; a hat flies off a running figure | short keyed motions |
 
+## Character changes (second pass, every frame)
+
+**Method**
+- `frame_events.py` diffed every frame of all 141 clips at 30 fps (320×180) and merged consecutive changed frames into 1,311 events (`frame_events.json`).
+- 1,046 events are single frames, which are hard cuts. Most multi-frame events last 8–9 frames: rises, slides and grows.
+- Every colour or pose change on a character was then viewed frame by frame with `fstrip.py` and measured with `bbox_track.py`.
+- The strips are in `.claude/skills/hand-drawn-vox-explainer/references/popes/changes/`.
+
+| Change | Clip / frames | What actually happens |
+|---|---|---|
+| Face turns red (angry) | 014 f193→f194; 018; 026 | One-frame swap to a separate drawing. Skin is flat `#F65A5A`; the pose changes too (shouting, pointing). It stays red for the whole beat. |
+| Face turns green (sick) | 006 f208→f209 | One-frame swap of both sick characters at once. Skin is flat sage `#B4DCB4`–`#CCDCA4`, with sweat drops and a thermometer in the mouth. A thermometer prop cuts in on the same frame; the header already reads "A few days later". |
+| Recovers (green → normal) | 006 f237→f238 | One-frame swap back, while a portrait cuts in. |
+| Push-in | 006 f231–f239 | After a cut to a closer drawing, height goes 472→492→540→588→609 px: about ×1.29 in 0.27 s, eased in and out, stepping every 2 frames. |
+| Sitting up in bed → lying | 057 f105→f108; 045 f135→f137; 072 f121→f125 | The old bed cuts out, then the stage is **empty for 1–3 frames** (portrait inset stays, header date cleared). Then a **different bed drawing** cuts in (side view, red or brown bed, eyes closed), a little lower and bigger. |
+| Empty bed → in bed | 132 f324→f325 | The empty bed has been on screen. It is replaced on one frame by the bed with the character in it (stroke lines drawn in), and "a stroke?" cuts in on the same frame. |
+| Robed → stripped corpse | 099 f337→f338 | One-frame swap in exactly the same place. |
+| Prop → costume | 026 f259→f269 | The tiara appears at the hand, then grows and moves to the head over 10 frames. On arrival it vanishes and the anchor swaps to the wearing-it pose. |
+| Make room | 045 f61–f67; 099 f384–f392 | The medallion and bed, or the portrait, slide and shrink to new spots over 0.2–0.27 s, on twos. |
+| Figure in a doorway | 132 f360–f364 | The door and figure rise from the bottom together, with overshoot, over about 5 frames. |
+
+**Conclusions**
+- Nothing in the clips fades, wipes or "drops" a colour onto a character. Moods, health and bed states are **separate drawings swapped on one frame**, and the bed swap has a 1–3 frame blank between the two.
+- When a pack lacks these drawings, `scripts/make_mood_variants.py` recolours the skin of the drawing the user did supply to the same flat colours. The engine's old head tint is only a last resort.
+- All animated moves step on twos (15 fps).
+
 ## What changed against the earlier rules
 1. Composition is **sparse and spaced**, not one tight touching cluster.
 2. **Entrances animate:** characters rise or slide in, text fades and slides, and thrown props grow in.
