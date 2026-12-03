@@ -211,11 +211,43 @@ def reflow(items, t, moves):
     return items
 
 
-def prop_to_pose(prop_a, old_anchor, costume_a, t, hand_xy, head_xy, size=90):
-    """Clips 026/076/126/134 (tiara, red hat, horns): the prop pops in, then flies and grows 1.6-4x onto the
-    character over 8-10 frames ON ONES (it lands on the face, chest or hands, not always the head); on the next
-    frame the prop disappears and the anchor swaps to the costume drawing (often with a new expression too)."""
-    (hx, hy), (tx, ty) = hand_xy, head_xy
-    prop = dict(k='img', a=prop_a, x=hx, y=hy, h=size, center=1, at=t, out=round(t + 0.33, 2), cutOut=1,
-                mv=f'{round(t + 0.05, 2)},{tx - hx},{ty - hy},2.2', **{'in': 'grow'})
-    return [prop, pose_swap(old_anchor, costume_a, round(t + 0.33, 2))]
+def prop_to_pose(prop_a, old_anchor, costume_a, t, start_xy=(804, 500), end_xy=None, size=190,
+                 end_scale=1.2, frames=7, **costume_pos):
+    """Costume change by a thrown prop (cardinal -> pope), measured frame by frame in the full Evil Popes
+    clip (Alexander VI 5.57-5.90 s, Leo X 79.53-79.80 s) at 30 fps. Coordinates are the 1920x1080 board.
+
+      1. The old anchor (the cardinal) stays completely still the whole time.
+      2. The prop (the gold tiara) CUTS IN on one frame at full size - no pop, no grow, no fade - at the
+         same spot both times: just right of the character's hand, at chest height, centre ~(804,500),
+         about 7 % of the frame wide (~135 px wide, ~190 px tall with the cross). It is drawn IN FRONT.
+      3. From that very frame it travels ON ONES (every frame) with a sine ease in-out:
+         - to the head (Leo):        7 frames, ~380 px up-left onto the head, ending over the ear/cheek,
+                                     growing only 1.2x.  end_xy = head centre, end_scale=1.2, frames=7
+         - at the camera (Alexander): 9 frames, ~400 px down-left across chest and belly, growing 4.3x,
+                                     as if flung at the viewer, ending partly off the bottom.
+                                     end_xy = start + (-335, +215), end_scale=4.3, frames=9
+         It reaches the end on its last frame (no hold, no overshoot).
+      4. On the NEXT frame: hard cut. Prop and cardinal vanish together and the costume drawing is there
+         at once (no blank frame). The new drawing is its own picture: usually a FULL FIGURE, smaller,
+         in another pose, and its hat need not be the thrown hat (Leo is thrown the gold tiara and lands in
+         a white mitre). Pass x/y/h for it in costume_pos.
+      5. The cut lands on a gap in the voice (a breath between words), never mid-word.
+      6. After: either still (Alexander), or 0.37 s later a gentle push_in(new, t, 1.16) on twos (Leo).
+    Returns [prop, new_costume_item]; old_anchor is modified in place (out/cutOut)."""
+    sx, sy = start_xy
+    ex, ey = end_xy if end_xy else (sx - 335, sy + 215)
+    dur = round(frames / 30, 4)
+    t_cut = round(t + (frames + 1) / 30, 3)
+    prop = dict(k='img', a=prop_a, x=sx, y=sy, h=size, center=1, still=1, noPop=1, at=t, out=t_cut, cutOut=1,
+                mvOnes=1, mvDur=dur, mv=f'{t},{ex - sx},{ey - sy},{end_scale}')
+    return [prop, pose_swap(old_anchor, costume_a, t_cut, **costume_pos)]
+
+
+def tiara_to_head(prop_a, old_anchor, costume_a, t, head_xy, **costume_pos):
+    """Leo X variant of prop_to_pose: the tiara lifts from beside the hand onto the head (7 frames, 1.2x)."""
+    return prop_to_pose(prop_a, old_anchor, costume_a, t, end_xy=head_xy, end_scale=1.2, frames=7, **costume_pos)
+
+
+def tiara_at_camera(prop_a, old_anchor, costume_a, t, **costume_pos):
+    """Alexander VI variant: the tiara is flung down-left at the viewer (9 frames, 4.3x)."""
+    return prop_to_pose(prop_a, old_anchor, costume_a, t, end_scale=4.3, frames=9, **costume_pos)

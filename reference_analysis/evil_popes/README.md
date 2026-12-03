@@ -111,7 +111,7 @@ The second and third passes corrected the first. Per-clip notes are in `watch/g1
 | **Rise from bottom** (characters) | Slides up from below the edge, starting tilted 10–20° and straightening. The curve is identical every time: 588 → 461 → 354 → 266 → 198 → 149 → 120 → 110 px at 720p, a quadratic ease-out. **No overshoot.** Most characters simply cut in instead. | 8 frames on ones |
 | **Headline word or number** | Shrinks from about 1.7× to 1× around its centre while fading in. Opaque after 3 frames, settled by frame 7. **No sideways slide.** About half of the big words; small labels and dates cut in. | 7 frames on ones |
 | **Bust carousel** | A row of busts pans left one slot at a **constant** 70 px per frame, then stops dead. | 9–10 frames, linear |
-| **Prop onto a character** | Pops in, then flies and grows 1.6–4× onto the face, chest or hands, followed by a one-frame swap to the costume drawing. | 8–10 frames on ones |
+| **Prop onto a character** | Cuts in full size beside the hand (≈7 % of frame width), then travels with a sine ease, onto the head (1.2×) or at the camera (4.3×). The next frame is a hard cut to the costume drawing. | 7–9 frames on ones |
 | **Make room, inset shrink, push-in, anchor reframing** | Slide, scale or grow to the new spot, eased in and out. | 6–10 frames **on twos** |
 | **Character slides** (thieves, a captive, a money bag) | Slide in from an edge; one long linear drift (105 rider). | on ones |
 | **Quote card** | Sometimes flies up from below while rotating; otherwise cuts in. | 6–9 frames |
@@ -159,7 +159,7 @@ The second and third passes corrected the first. Per-clip notes are in `watch/g1
 | Sitting up in bed → lying | 057 f105→f108; 045 f135→f137; 072 f121→f125 | The old bed cuts out, then the stage is **empty for 1–3 frames** (portrait inset stays, header date cleared). Then a **different bed drawing** cuts in (side view, red or brown bed, eyes closed), a little lower and bigger. |
 | Empty bed → in bed | 132 f324→f325 | The empty bed has been on screen. It is replaced on one frame by the bed with the character in it (stroke lines drawn in), and "a stroke?" cuts in on the same frame. |
 | Robed → stripped corpse | 099 f337→f338 | One-frame swap in exactly the same place. |
-| Prop → costume | 026 f259→f269 | The tiara appears at the hand, then grows and moves to the head over 10 frames. On arrival it vanishes and the anchor swaps to the wearing-it pose. |
+| Prop → costume | 026 f259→f269; full video f167→f177, f2386→f2394 | See the measurements below. |
 | Make room | 045 f61–f67; 099 f384–f392 | The medallion and bed, or the portrait, slide and shrink to new spots over 0.2–0.27 s, on twos. |
 | Figure in a doorway | 132 f360–f367 | The door and figure rise from the bottom together in 8 frames, with an ease-out and **no overshoot** (top edge 623 → 528 → 447 → 380 → 329 → 292 → 270 → 262 px). |
 
@@ -175,3 +175,52 @@ The second and third passes corrected the first. Per-clip notes are in `watch/g1
 4. Chapters open with a **bust carousel**, not an index grid, and the header is small with no bold title row.
 5. Pacing is faster: about 1 event per second.
 6. Portraits are **framed paintings** that shrink to an inset and stay as a reminder.
+
+
+## Papal hat moment (full video, frame by frame)
+
+Measured on the uploaded full video (1280×720, 30 fps) by differencing each frame against the frame before the prop appears. Board coordinates are ×1.5.
+
+**Alexander VI, cardinal → pope (tiara flung at the camera)**
+
+| Frame | t (s) | Tiara width (px, 720p) | Centre |
+|---|---|---|---|
+| f166 | 5.533 | – (cardinal only) | |
+| f167 | 5.567 | 88 (cuts in full size) | (536, 333) |
+| f168 | | 97 | (530, 338) |
+| f169 | | 120 | (512, 351) |
+| f170 | | 153 | (486, 370) |
+| f171 | | 192 | (456, 394) |
+| f172 | | 237 | (422, 420) |
+| f173 | | 281 | (388, 446) |
+| f174 | | 321 | (356, 470) |
+| f175 | | 355 | (330, 478) |
+| f176 | 5.867 | 378 | (313, 476) |
+| f177 | 5.900 | hard cut | full-figure pope, arms out, white mitre; static afterwards |
+
+- Growth per frame is 9, 23, 33, 39, 45, 44, 40, 34, 23 px, which is a sine ease in-out over 9 frames.
+- The cardinal does not move.
+- The voice is in a gap at the cut.
+
+**Leo X, cardinal → pope (tiara lifted to the head)**
+
+| Frame | t (s) | Width | Centre |
+|---|---|---|---|
+| f2386 | 79.533 | 92 (cuts in full size, same spot) | (536, 332) |
+| f2387 | | 93 | (524, 328) |
+| f2388 | | 94 | (495, 320) |
+| f2389 | | 99 | (452, 309) |
+| f2390 | | 102 | (405, 295) |
+| f2391 | | 105 | (356, 281) |
+| f2392 | | 109 | (314, 270) |
+| f2393 | 79.767 | 111 (over the ear and cheek) | (284, 261) |
+| f2394 | 79.800 | hard cut | full-figure pope, white mitre, goblet |
+
+- After the cut, at 80.167 s, the new pope pushes in from 469 to 544 px wide (1.16×), bottom-anchored, on twos over 10 frames.
+- At 81.0 s comes a one-frame pose swap (goblet raised).
+- At 85.90 s the white mitre becomes the gold tiara as a plain one-frame cut with no prop.
+
+**Other moves in the video**
+- **Urban VI, 145.83–146.07 s:** the stone relief and the angry pope swap places on twos. The relief slides across in front of the pope while he moves left and grows 1.34×. At the same time the pointing cardinal on the right is replaced by a dizzy one with stars.
+- **Leo, 87.07 s:** the portrait inset cuts out and the pope reflows a little left and bigger (1.08×), on twos.
+- **Sound:** none of these moves has a sound effect. Cuts land in voice gaps.

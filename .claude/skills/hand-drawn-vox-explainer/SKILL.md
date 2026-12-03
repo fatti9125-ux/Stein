@@ -116,10 +116,18 @@ Never seen: shake or vibration lines on a body, tears, blush, "!" marks. The onl
    - Engine: `bed_swap(old_item, new_asset, t, gap=0.07)`.
 3. **Empty bed, then filled** (`strip_132_108.jpg`). The empty bed first; on the key word, a one-frame swap to the bed with the character lying in it (stroke marks drawn in), with the text cutting in on the same frame. Engine: `empty_bed_then_fill`.
 4. **Same body, new state** (`strip_099_112.jpg`): robed corpse → stripped corpse, one frame, same spot.
-5. **Prop to costume** (`strip_026_87.jpg`; also clips 076, 126 and 134).
-   - The prop (tiara, red hat, horns) pops in, then flies and grows 1.6–4× onto the character over 8–10 frames **on ones**. It lands on the face, chest or hands.
-   - The next frame, the prop is gone and the character is the costume drawing, often with a new expression too (furious → smug).
-   - Engine: `prop_to_pose`.
+5. **Prop to costume: the papal tiara** (`strip_026_87.jpg`, clips 076, 126, 134; measured frame by frame in the full video at Alexander VI 5.57–5.90 s and Leo X 79.53–79.80 s, see `references/popes/hat/`).
+   - **Before:** the old drawing (the cardinal) is on screen and **does not move at all** during the throw.
+   - **Frame 1:** the prop (gold three-tier tiara) **cuts in at full size**, with no pop, grow or fade. Both times it is at the same spot: just right of the character's raised hand, at hand/chest height (centre ≈ (804, 500) on the 1080p board, about 1 head-width right of the hand). It is about **7 % of the frame wide** (≈135 px). It is drawn **in front** of the character.
+   - **Frames 1–8 or 1–10:** from its first frame it travels **on ones** (every frame at 30 fps) with a smooth **sine ease in-out** (slow start, fast middle, slow end), reaching its end on its last frame, with no hold and no overshoot. Two variants:
+     - **onto the head** (Leo): 7 frames, up-left about 380 px, ending over the head and ear, growing only **1.2×**;
+     - **at the camera** (Alexander): 9 frames, down-left about 400 px across chest and belly, growing **4.3×** (to about 30 % of the frame width), as if flung at the viewer.
+   - **Next frame: hard cut.** The prop **and** the old drawing vanish together and the costume drawing is there at once, with no blank frame. The new drawing is a different picture: usually a **full figure**, smaller and in a new pose (arms out, goblet raised). Its hat need not be the thrown one: Leo is thrown the gold tiara but lands in a white mitre.
+   - **The cut lands in a breath** between words of the voiceover, never mid-word. There is no whoosh: no sound effect at all.
+   - **After:** either the new drawing is still (Alexander), or 0.37 s later it pushes in gently, **1.16×**, bottom-anchored, on twos over 10 frames (Leo: `push_in(new, t+0.37, 1.16)`).
+   - A **later upgrade** (Leo's white mitre → gold tiara at 85.90 s) is a plain one-frame `pose_swap` with no prop; a speech bubble on screen is cut out 4 frames before it.
+   - **Needs in the pack:** the prop as its own PNG, and the costume drawing (the character already wearing it). Never fake the costume by sticking the prop on the old drawing.
+   - Engine: `prop_to_pose(prop, old_item, costume, t, start_xy, end_xy, size, end_scale, frames, x=…, y=…, h=…)`, or the presets `tiara_to_head(…, head_xy=…)` and `tiara_at_camera(…)`. These use the item fields `mvOnes:1` (moves on every frame, sine-eased) and `mvDur` (seconds). `size` is the prop **height**: choose it so the prop is about 135 px **wide** (190 for a tall tiara, 110 for a wide crown).
 6. **Make room** (`strip_045_2.jpg`, `strip_099_127.jpg`). Items on screen slide, shrink or grow to new spots over 6–10 frames **on twos**, eased in and out. Engine: `reflow(items, t, {i: (dx, dy, scale)})`.
 
 **Exits are hard cuts.** Set `cutOut:1` on everything that leaves; the helpers do. Scene resets often show 1–7 fully blank frames, with the header and inset kept, before the new layout.
@@ -186,7 +194,7 @@ Never seen: shake or vibration lines on a body, tears, blush, "!" marks. The onl
 | Headline word or number appears | `in:'fade'` | shrinks 1.7× → 1× while fading in, 7 frames on ones |
 | Small label or date | cut | 1 frame |
 | Carousel pan | `carousel_items` (`mvLin`) | linear, 0.3 s, 945 px at 1080p, stops dead |
-| Prop flies and grows onto a character | `in:'grow'` + `mv`, `prop_to_pose` | 8–10 frames on ones, then a one-frame costume swap |
+| Thrown prop → costume | `prop_to_pose` (`mvOnes`, `mvDur`) | cuts in full size, travels 7–9 frames on ones (sine ease), grows 1.2× (to head) or 4.3× (at camera); next frame a hard cut to the costume drawing |
 | Make room, inset shrink, push-in | `mv`, `reflow`, `push_in` | 6–10 frames **on twos**, ease in and out |
 | Count icons | `count_grid` | one every 4 frames |
 | Mood, pose or costume change | `mood_swap`, `pose_swap` | 1 frame, a different drawing |
@@ -487,7 +495,7 @@ scene('script phrase that starts the beat', ('Subject', 'date / place', 'context
   - two-frames-per-second contact sheets of the user's five profile A clips;
   - **`references/popes/`**: profile B contact sheets, overviews and 30 fps motion strips;
   - **`references/popes/changes/`**: every-frame strips of the character changes (red and green faces, bed swaps, push-in, prop to costume, make-room moves).
-- **`examples/popes_style_helpers.py`:** profile B builders (slots, rise, fade text, grow, count grid, carousel, chapter opening, framed painting inset), plus the character changes: `mood_swap`, `pose_swap`, `bed_swap`, `empty_bed_then_fill`, `push_in`, `reflow` and `prop_to_pose`.
+- **`examples/popes_style_helpers.py`:** profile B builders (slots, rise, fade text, grow, count grid, carousel, chapter opening, framed painting inset), plus the character changes: `mood_swap`, `pose_swap`, `bed_swap`, `empty_bed_then_fill`, `push_in`, `reflow` and `prop_to_pose` (+ `tiara_to_head`, `tiara_at_camera`).
 - **`scripts/reference_analysis/`:** also holds `ext_popes.sh`, `psheet.py`, `pstats.py` and `ps_clip.py`, the quick pipeline for a folder of short clips (frames → sheets → pacing stats → narration sync), and for frame-by-frame work:
   - `frame_events.py`: every frame of every clip diffed, with change events, frame counts and colour shifts;
   - `fstrip.py`: every frame between two times as a labelled grid;
