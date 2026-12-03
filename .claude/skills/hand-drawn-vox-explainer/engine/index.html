@@ -158,6 +158,7 @@ function defs(boil){return `<defs>
 ${[0,1,2].map(i=>`<filter id="rough${i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="${i*7+3}"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>`).join('')}
 <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer><feComposite in="g2" in2="SourceGraphic" operator="in" result="tex"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tex"/></feMerge></filter>
 <filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter><filter id="bw"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.1" intercept="-0.04"/><feFuncG type="linear" slope="1.1" intercept="-0.04"/><feFuncB type="linear" slope="1.1" intercept="-0.04"/></feComponentTransfer></filter>
+<filter id="tint_red"><feColorMatrix type="matrix" values="1 0.15 0.15 0 0.05  0 0.55 0 0 0  0 0 0.55 0 0  0 0 0 1 0"/></filter><filter id="tint_green"><feColorMatrix type="matrix" values="0.7 0 0 0 0  0.1 0.95 0.1 0 0.05  0 0 0.7 0 0  0 0 0 1 0"/></filter>
 <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="4" dy="7" stdDeviation="6" flood-color="#0b3a52" flood-opacity=".25"/></filter>
 <filter id="stone"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".85" intercept=".12"/><feFuncG type="linear" slope=".85" intercept=".12"/><feFuncB type="linear" slope=".85" intercept=".14"/></feComponentTransfer></filter>
 <filter id="archive"><feColorMatrix type="saturate" values="0.35"/><feComponentTransfer><feFuncR type="linear" slope="1.08" intercept="-0.03"/><feFuncG type="linear" slope="1.08" intercept="-0.03"/><feFuncB type="linear" slope="1.0" intercept="-0.03"/></feComponentTransfer></filter>
@@ -173,7 +174,8 @@ const R={
  img(it,t,p){const L=LIB[it.a]||{w:100,h:100};const h=+it.h||300,w=L.w*h/L.h,ax=it.center?h/2:h;
   const breath=it.still?1:1+0.006*Math.sin(Math.floor(t*15/2)*0.9+(+it.x||0));
   const s=1,op=1,fl=flipFor(it)?-1:1;
-  return `<g transform="translate(${it.x},${it.y}) rotate(${it.rot||0}) scale(${s*fl},${s*breath})" opacity="${op}"><image href="${src(it.a)}" x="${-w/2}" y="${-ax}" width="${w}" height="${h}" ${it.stone?'filter="url(#stone)"':''}/></g>${it.lab?String(it.lab).split('|').reverse().map((ln,k)=>`<text x="${it.x}" y="${+it.y-ax-14-k*(+it.ls||32)*1.08}" text-anchor="middle" class="hand" font-size="${+it.ls||32}" fill="${INK}" opacity="${op}">${esc(ln)}</text>`).join(''):''}`},
+  const pl=+it.ptr||0,ptop=+it.y-ax+(+it.pdy||0);
+  return `<g transform="translate(${it.x},${it.y}) rotate(${it.rot||0}) scale(${s*fl},${s*breath})" opacity="${op}"><image href="${src(it.a)}" x="${-w/2}" y="${-ax}" width="${w}" height="${h}" ${it.tint?`filter="url(#tint_${it.tint})"`:it.stone?'filter="url(#stone)"':''}/></g>${pl&&it.lab?`<path d="M${it.x},${ptop-pl} L${it.x},${ptop-6}" stroke="${INK}" stroke-width="2.4" fill="none"/>`:''}${it.lab?String(it.lab).split('|').reverse().map((ln,k)=>`<text x="${it.x}" y="${ptop-(pl?pl+10:14)-k*(+it.ls||32)*1.08}" text-anchor="middle" class="${pl?'comic':'hand'}" font-size="${+it.ls||32}" fill="${INK}" opacity="${op}">${esc(ln)}</text>`).join(''):''}`},
  card(it,t,p,boil,g){if(!g.d){g.d=torn(+it.x,+it.y,+it.w,+it.h,6);g.b=blob(it.x-34,it.y-30,+it.w+68,+it.h+60,12);g.c=`M${+it.x+16},${+it.y+16}h${it.w-32}v${it.h-32}h${-(it.w-32)}Z`}
   const s=it.noPop?1:back(p/0.3)*0.25+0.75,r=(+it.rot||0)+(it.noPop?0:(1-out3(p/0.3))*4),op=it.noPop?1:clamp(p/0.06),cx=+it.x+it.w/2,cy=+it.y+it.h/2;
   return `<g transform="translate(${cx},${cy}) rotate(${r}) scale(${s}) translate(${-cx},${-cy})" opacity="${op}">${it.yellow?`<g transform="rotate(${-(+it.rot||0)*1.6-1.5} ${cx} ${cy})"><path d="${g.b}" fill="${YEL}" filter="url(#paint)"/></g>`:''}<g filter="url(#shadow)"><path d="${g.d}" fill="${PAPER}"/></g><clipPath id="c${it.uid}"><path d="${g.c}"/></clipPath>${it.bg?`<image href="${src(it.bg)}" x="${+it.x+16}" y="${+it.y+16}" width="${it.w-32}" height="${it.h-32}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${it.uid})"/>`:''}</g>`},
@@ -199,6 +201,7 @@ const R={
  sfx(){return ''},
  photo(it,t,p,boil){const L=LIB[it.a]||{w:16,h:9};const w=+it.w||520,hh=w*L.h/L.w,x=+it.x-w/2,y=+it.y-hh/2,f=+it.f||Math.min(w,hh)*0.09,id='ph'+(it.uid||0);
   const op=clamp(p/0.08),gray=it.gray?'filter="url(#bw)"':'';
+  if(it.frame)return `<g opacity="${op}"><rect x="${x-3}" y="${y-3}" width="${w+6}" height="${hh+6}" fill="#8f9aa0" filter="url(#shadow)"/><image href="${src(it.a)}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="xMidYMid slice" ${gray}/>${it.cap?`<text x="${+it.x}" y="${y-14}" text-anchor="middle" class="hand" font-size="${+it.cs||34}" fill="${INK}">${esc(it.cap)}</text>`:''}</g>`;
   return `<g opacity="${op}"><mask id="${id}"><rect x="${x+f}" y="${y+f}" width="${w-2*f}" height="${hh-2*f}" rx="${it.oval?w/2:f}" ry="${it.oval?hh/2:f}" fill="#fff" filter="url(#feather)"/></mask><image href="${src(it.a)}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="xMidYMid slice" mask="url(#${id})" ${gray}/>${it.cap?`<text x="${+it.x}" y="${y-14}" text-anchor="middle" class="hand" font-size="${+it.cs||34}" fill="${INK}">${esc(it.cap)}</text>`:''}</g>`},
  think(it,t,p,boil,g){const x=+it.x,y=+it.y,w=+it.w||420,hh=+it.h||150,fs=+it.size||34,tx=+it.tx,ty=+it.ty;if(!g.d){let d='';const n=Math.max(8,Math.round((w+hh)/55));for(let i=0;i<n;i++){const a=i/n*Math.PI*2,cx=x+w/2+Math.cos(a)*w/2*0.92,cy=y+hh/2+Math.sin(a)*hh/2*0.88,r=Math.min(w,hh)*0.22;d+=`M${cx-r},${cy}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`}g.d=d}
   const s=back(p/0.2),mx=x+w/2,my=y+hh;const dots=[0.35,0.65].map((q,i)=>`<circle cx="${mx+(tx-mx)*q}" cy="${my+(ty-my)*q}" r="${14-i*5}" fill="#fff" stroke="${INK}" stroke-width="4"/>`).join('');
@@ -238,13 +241,19 @@ function itemSVG(sc,it,i,tq,boil,opts){
  if(!s)return '';
  const [ax,ay]=anchorOf(it);let tf='',op=1;
  if(!forced){
-  if(it.in&&it.in!=='pop'&&p<IN_D){const q=1-out3(p/IN_D),d={left:[-1300,0],right:[1300,0],up:[0,-900],down:[0,900]}[it.in]||[0,0];tf+=`translate(${d[0]*q},${d[1]*q}) `}
+  if(it.in==='rise'&&p<0.3){const q=clamp(p/0.2),c=0.9,b=1+(c+1)*Math.pow(q-1,3)+c*Math.pow(q-1,2);tf+=`translate(0,${((1-b)*(+it.rh||700)).toFixed(1)}) `}
+  else if(it.in==='fade'&&p<0.15){op*=clamp(p/0.12);tf+=`translate(${((1-out3(p/0.12))*42).toFixed(1)},0) `}
+  else if(it.in==='grow'&&p<0.3){const q=out3(p/0.27),sg=0.25+0.75*q;tf+=`translate(${ax},${ay}) scale(${sg.toFixed(3)}) translate(${-ax},${-ay}) `}
+  else if(it.in&&!['pop','rise','fade','grow'].includes(it.in)&&p<IN_D){const q=1-out3(p/IN_D),d={left:[-1300,0],right:[1300,0],up:[0,-900],down:[0,900]}[it.in]||[0,0];tf+=`translate(${d[0]*q},${d[1]*q}) `}
   const mv=parseMv(it.mv);if(mv.length){let dx=0,dy=0,sc2=1;for(const m of mv){if(tq<m.t)break;const q=inout((tq-m.t)/0.27);dx+=(m.dx-dx)*q;dy+=(m.dy-dy)*q;sc2+=(m.s-sc2)*q}
    if(dx||dy||sc2!==1)tf+=`translate(${ax+dx},${ay+dy}) scale(${sc2}) translate(${-ax},${-ay}) `}
   if(outT!=null&&tq>=outT){const q=clamp((tq-outT)/0.22);op=1-q;tf+=`translate(${ax},${ay}) scale(${1-0.25*q}) translate(${-ax},${-ay}) `}
  }
  return `<g data-i="${i}" class="it"${forced?' opacity=".35"':op<1?` opacity="${op.toFixed(2)}"`:''}${tf?` transform="${tf}"`:''}>${s}</g>`}
 function header(sc){const h=sc.h||{};let s='',y=48;
+ if(sc.ch&&sc.ch.small){const C=sc.ch;s+=`<text x="960" y="46" text-anchor="middle" class="comic" font-size="${+C.fs||34}" fill="${INK}" stroke="${INK}" stroke-width="0.8">${esc(C.t||'')}</text>`;
+  if(C.icon){const L=LIB[C.icon]||{w:100,h:100},f=Math.min(70/L.w,78/L.h),w=L.w*f,hh=L.h*f;s+=`<image href="${src(C.icon)}" x="${1872-w/2}" y="${48-hh/2}" width="${w}" height="${hh}"/>`}
+  for(const [k,fs] of [['a',30],['b',30],['c',30]]){if(h[k]){s+=`<text x="960" y="${y+34}" text-anchor="middle" class="comic" font-size="${fs}" fill="${INK}">${esc(h[k])}</text>`;y+=fs+2}}return s}
  if(sc.ch){const C=sc.ch;s+=`<text x="960" y="76" text-anchor="middle" class="comic" font-size="${+C.fs||72}" fill="${INK}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round">${esc(String(C.t||'').toUpperCase())}</text>`;
   if(C.icon){const L=LIB[C.icon]||{w:100,h:100},bw=150,bh=92,f=Math.min(bw/L.w,bh/L.h),w=L.w*f,hh=L.h*f;s+=`<image href="${src(C.icon)}" x="${1840-w/2}" y="${58-hh/2}" width="${w}" height="${hh}"/>`}
   y=128}
@@ -253,12 +262,12 @@ function cam(sc,tq){let z=1,cx=960,cy=540;const Z=String(sc.z||'').split(';').ma
  for(const [t,s,x,y] of Z){if(tq<t)break;const q=inout((tq-t)/0.45);z+=(s-z)*q;cx+=((x||960)-cx)*q;cy+=((y||540)-cy)*q}
  if(sc.cam)z*=1+(+sc.cam)*clamp((tq-sc.s)/Math.max(2,sc.e-sc.s));
  if(z===1)return '';return `translate(${cx},${cy}) scale(${z.toFixed(4)}) translate(${-cx},${-cy})`}
-function indexSVG(sc,tq){const X=sc.index,T=X.tiles,n=T.length,cols=X.cols||4,rows=Math.ceil(n/cols),tw=430,th=242,gx=24,gy=70;
+function indexSVG(sc,tq){const X=sc.index,T=X.tiles,n=T.length,cols=X.cols||4,rows=Math.ceil(n/cols),tw=+X.tw||430,th=+X.th||242,gx=+X.gx||24,gy=+X.gy||70,fs=+X.fs||34;
  const W0=cols*tw+(cols-1)*gx,H0=rows*(th+gy),x0=(1920-W0)/2,y0=(1080-H0)/2+10;let g='';
  T.forEach((t,i)=>{const x=x0+(i%cols)*(tw+gx),y=y0+Math.floor(i/cols)*(th+gy),id='ix'+i;
   if(t.icon){g+=`<image href="${src(t.icon)}" x="${x+20}" y="${y+6}" width="${tw-40}" height="${th-12}" preserveAspectRatio="xMidYMid meet"/><text x="${x+tw/2}" y="${y+th+44}" text-anchor="middle" class="comic" font-size="38" fill="${INK}" stroke="${INK}" stroke-width="1.2">${esc(t.t)}</text>`;return}
-  g+=`<mask id="${id}"><rect x="${x+14}" y="${y+14}" width="${tw-28}" height="${th-28}" rx="18" fill="#fff" filter="url(#feather)"/></mask><image href="${src(t.bg)}" x="${x}" y="${y}" width="${tw}" height="${th}" preserveAspectRatio="xMidYMid slice" mask="url(#${id})"/><text x="${x+tw/2}" y="${y+th+40}" text-anchor="middle" class="hand" font-size="34" fill="${INK}">${esc(t.t)}</text>`});
- const k=X.sel,tx=x0+(k%cols)*(tw+gx)+tw/2,ty=y0+Math.floor(k/cols)*(th+gy)+th/2+22,zs=Math.min(1920/(tw*1.08),1080/((th+60)*1.15));
+  g+=`<mask id="${id}"><rect x="${x+14}" y="${y+14}" width="${tw-28}" height="${th-28}" rx="18" fill="#fff" filter="url(#feather)"/></mask><image href="${src(t.bg)}" x="${x}" y="${y}" width="${tw}" height="${th}" preserveAspectRatio="xMidYMid slice" mask="url(#${id})" ${t.gray?'filter="url(#archive)"':''}/><text x="${x+tw/2}" y="${y+th+fs*1.2}" text-anchor="middle" class="hand" font-size="${fs}" fill="${INK}">${esc(t.t)}</text>`});
+ const k=X.sel,tx=x0+(k%cols)*(tw+gx)+tw/2,ty=y0+Math.floor(k/cols)*(th+gy)+th/2+22,zs=Math.min(1920/(tw*1.08),1080/((th+60)*1.15),+X.zmax||99);
  const el=tq-sc.s,F=Math.floor(el*30),hold=6,zf=14;let s=1,cx=960,cy=540;
  if(F>=hold){const q=clamp((F-hold)/zf),qe=q<0.72?q/0.72*0.86:0.86+0.14*out3((q-0.72)/0.28);s=Math.exp(Math.log(zs)*qe);cx=960+(tx-960)*qe;cy=540+(ty-540)*qe}
  return `<g transform="translate(960,540) scale(${s.toFixed(4)}) translate(${-cx},${-cy})">${g}</g>`}
@@ -341,14 +350,14 @@ const DEF={img:{a:'C01-01',x:960,y:1000,h:500},archive:{a:'B01-01',x:1400,y:180,
 $('btnAdd').onclick=()=>{const k=$('addKind').value,items=curItems();const it={k,...structuredClone(DEF[k]),at:+T.toFixed(2),uid:uidN++};items.push(it);markDirty();select(items.length-1);renderScenePanel()};
 
 /* item panel */
-const FIELDS={img:['a','lab','x','y','h','flip','face','center','still','stone','noPop','rot'],archive:['a','cap','x','y','w','rot'],card:['bg','x','y','w','h','rot','yellow'],
+const FIELDS={img:['a','lab','ptr','tint','x','y','h','flip','face','center','still','stone','noPop','rot'],archive:['a','cap','x','y','w','rot'],card:['bg','x','y','w','h','rot','yellow'],
  sticker:['t','x','y','size','rot'],stamp:['t','x','y','size','rot'],text:['t','x','y','size','cls','anchor','italic','typeOn','color'],bubble:['t','x','y','w','h','tx','ty','size'],
  arrow:['x','y','x2','y2','bend','color'],loop:['x','y','rx','ry','color','sw'],hl:['x','y','w','h','rot'],xmark:['x','y','s'],sfx:['a','vol'],
- counter:['plain','pre','from','to','dec','suf','cap','x','y','size','rot','dur','color'],bars:['title','rows','x','y','w','rh','lw','max','stag'],icons:['n','cols','hi','hiAt','x','y','sz','gap','stag','a','b'],chapter:['n','t','x','y','size'],photo:['a','cap','x','y','w','gray','oval','f'],think:['t','a','x','y','w','h','tx','ty','size']};
+ counter:['plain','pre','from','to','dec','suf','cap','x','y','size','rot','dur','color'],bars:['title','rows','x','y','w','rh','lw','max','stag'],icons:['n','cols','hi','hiAt','x','y','sz','gap','stag','a','b'],chapter:['n','t','x','y','size'],photo:['a','cap','x','y','w','gray','oval','f','frame'],think:['t','a','x','y','w','h','tx','ty','size']};
 for(const k in FIELDS)if(k!=='sfx'){FIELDS[k].push('in','mv')}
 const NUM=new Set(['x','y','h','w','rot','size','x2','y2','bend','rx','ry','sw','s','tx','ty','vol','from','to','dec','dur','rh','lw','max','stag','n','cols','sz','gap','hiAt']);
-const BOOL=new Set(['flip','center','still','stone','noPop','yellow','italic','typeOn','gray','oval','plain']);
-const NAMES={a:'Asset',bg:'Background',t:'Text',cap:'Caption',x:'X',y:'Y',h:'Height',w:'Width',rot:'Rotate°',size:'Size',x2:'End X',y2:'End Y',bend:'Bend',rx:'Radius X',ry:'Radius Y',sw:'Stroke',s:'Size',tx:'Tail X',ty:'Tail Y',vol:'Volume',flip:'Mirror',face:'Faces',center:'Anchor centre',still:'No breathing',stone:'Stone',noPop:'No pop-in',yellow:'Yellow block',italic:'Italic',typeOn:'Type on',color:'Colour',cls:'Font',anchor:'Align',pre:'Prefix',suf:'Suffix',from:'Count from',to:'Count to',dec:'Decimals',dur:'Count time (s)',rows:'Rows (label|value|shown|colour; …)',rh:'Row height',lw:'Label width',max:'Scale max',stag:'Stagger (s)',n:'Count',cols:'Columns',hi:'Highlighted (0-based, comma)',hiAt:'Highlight at (s after appear)',sz:'Icon size',gap:'Gap',b:'Highlight icon',in:'Enters from',mv:'Make-room moves (t,dx,dy,scale; …)'};
+const BOOL=new Set(['frame','flip','center','still','stone','noPop','yellow','italic','typeOn','gray','oval','plain']);
+const NAMES={ptr:'Pointer line (px)',tint:'Tint (red/green)',frame:'Framed painting',a:'Asset',bg:'Background',t:'Text',cap:'Caption',x:'X',y:'Y',h:'Height',w:'Width',rot:'Rotate°',size:'Size',x2:'End X',y2:'End Y',bend:'Bend',rx:'Radius X',ry:'Radius Y',sw:'Stroke',s:'Size',tx:'Tail X',ty:'Tail Y',vol:'Volume',flip:'Mirror',face:'Faces',center:'Anchor centre',still:'No breathing',stone:'Stone',noPop:'No pop-in',yellow:'Yellow block',italic:'Italic',typeOn:'Type on',color:'Colour',cls:'Font',anchor:'Align',pre:'Prefix',suf:'Suffix',from:'Count from',to:'Count to',dec:'Decimals',dur:'Count time (s)',rows:'Rows (label|value|shown|colour; …)',rh:'Row height',lw:'Label width',max:'Scale max',stag:'Stagger (s)',n:'Count',cols:'Columns',hi:'Highlighted (0-based, comma)',hiAt:'Highlight at (s after appear)',sz:'Icon size',gap:'Gap',b:'Highlight icon',in:'Enters from',mv:'Make-room moves (t,dx,dy,scale; …)'};
 function assetOptions(cur,kind){const groups={char:'Characters',gfx:'Number cards',prop:'Food & props',fx:'Effects',bg:'Backgrounds',archive:'Archive images'};
  if(kind==='sfx')return Object.keys(SFX).map(k=>`<option ${k===cur?'selected':''}>${k}</option>`).join('');
  const want=kind==='archive'?['archive','bg']:kind==='card'?['bg']:['char','gfx','prop','fx'];
@@ -363,7 +372,7 @@ function renderItemPanel(){if(RENDER)return;const items=curItems(),it=items[sel]
   if(k==='face')return `<label>${NAMES[k]}<select data-f="face"><option value="">Auto (toward centre)</option><option value="R" ${v==='R'?'selected':''}>Right</option><option value="L" ${v==='L'?'selected':''}>Left</option></select></label>`;
   if(k==='cls')return `<label>${NAMES[k]}<select data-f="cls">${['hand','serif','anton','type'].map(c=>`<option ${c===(v||'hand')?'selected':''}>${c}</option>`).join('')}</select></label>`;
   if(k==='anchor')return `<label>${NAMES[k]}<select data-f="anchor">${['middle','start','end'].map(c=>`<option ${c===(v||'middle')?'selected':''}>${c}</option>`).join('')}</select></label>`;
-  if(k==='in')return `<label>${NAMES[k]}<select data-f="in">${['pop','left','right','up','down'].map(c=>`<option ${c===(v||'pop')?'selected':''}>${c}</option>`).join('')}</select></label>`;
+  if(k==='in')return `<label>${NAMES[k]}<select data-f="in">${['pop','rise','fade','grow','left','right','up','down'].map(c=>`<option ${c===(v||'pop')?'selected':''}>${c}</option>`).join('')}</select></label>`;
   if(k==='rows'||k==='mv'||k==='title')return `<label style="grid-column:1/-1">${NAMES[k]||k}<input type="text" data-f="${k}" value="${esc(v??'')}"></label>`;
   if(k==='t'||k==='cap')return `<label style="grid-column:1/-1">${NAMES[k]}<input type="text" data-f="${k}" value="${esc(v)}"></label>`;
   return `<label>${NAMES[k]}<input type="${NUM.has(k)?'number':'text'}" step="any" data-f="${k}" value="${esc(v??'')}"></label>`}).join('')+'</div>';

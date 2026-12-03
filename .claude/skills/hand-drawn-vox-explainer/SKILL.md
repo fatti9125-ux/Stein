@@ -1,15 +1,109 @@
 ---
 name: hand-drawn-vox-explainer
-description: Turn a voiceover, a script and a hand-drawn asset pack into a long-form (10–20 min) cartoon-history explainer in the user's reference style. The style has a flat pale-blue background, one big waist-up main character (a real person from the story, never a mascot) on the left, a small stacked header at the top, and content that builds as one tight touching cluster beside the character, with small hand-lettered labels above each picture, red arrows and Xs, and feathered archive photos. Builds a live, editable browser storyboard (save, version history, autosave) and renders it to 540p preview / 1080p / 4K MP4. Use whenever the user sends a script + voiceover + asset zip and asks for a video, preview or sample, says "same style as the clips", "same style as Perseus" or "vox style", or asks for a re-render after edits.
+description: Turn a voiceover, a script and a hand-drawn asset pack into a long-form (10–20 min) cartoon-history explainer in one of the user's two reference styles, on a flat pale-blue background with one big waist-up main character (a real person from the story, never a mascot) on the left. Profile B ("Evil Popes", the newest) has spaced items, entrances that animate (characters rise from the bottom, words fade and slide in), bold and crimson emphasis words, a bust carousel between chapters and about one beat per second. Profile A (the earlier clip packs) builds content as one tight touching cluster with small hand-lettered labels, red arrows and Xs, and feathered archive photos. Builds a live, editable browser storyboard (save, version history, autosave) and renders it to 540p preview / 1080p / 4K MP4. Use whenever the user sends a script + voiceover + asset zip and asks for a video, preview or sample, says "same style as the clips", "same style as Perseus" or "vox style", or asks for a re-render after edits.
 ---
 
 # Hand-drawn explainer (reference-clip style)
 
 The user writes the script, records the voiceover and supplies a hand-drawn asset pack (characters, props, effects, backgrounds, often ready-made number cards). You turn it into a finished video in the style of their five reference clips and give them a live editor to tweak it.
 
-`SKILL_DIR` is this folder. `references/sheet1–5.jpg` show the five reference clips at two frames per second. **Look at them before storyboarding.** `engine/index.html` is both the editor and the renderer, so the preview is exactly what gets rendered.
+`SKILL_DIR` is this folder. `engine/index.html` is both the editor and the renderer, so the preview is exactly what gets rendered.
 
-## How a scene is built (most important; v6, from a deep re-read of clips 01–05)
+## Pick the style profile first
+| Profile | Source | Look at |
+|---|---|---|
+| **B: character comedy ("Evil Popes")** | 141 clips, Dec 2026; `reference_analysis/evil_popes/README.md` | `references/popes/` |
+| **A: tight cluster (vox/history)** | the earlier clip packs; `reference_analysis/clips_deep/`, `clips14/` | `references/sheet1–5.jpg`, `references/scene_build/` |
+
+- Use the profile the user points at.
+- If they don't say, use **B**, the newest reference they sent.
+- Profile A's rules follow in the sections after profile B. Where they conflict, the profile in use wins.
+- Both profiles share:
+  - the pipeline (transcribe → align → storyboard → check → editor → render);
+  - the pale-blue stage;
+  - a real person from the story as the anchor, never a mascot;
+  - sync about 0.15 s before the word.
+
+## Profile B: how a scene is built (Evil Popes clips)
+Look at:
+- `references/popes/overview0-2.jpg`: the last frame of every clip;
+- `c002.jpg`, `c019.jpg`, `c102.jpg` and `c110.jpg`: full builds;
+- the `strip_*.jpg` files: 30 fps entrances.
+
+Helpers for every rule below are in `examples/popes_style_helpers.py`.
+
+**Stage**
+- The background is flat pale cyan.
+- The header is **small**: the chapter subject's name (about 34 px, comic font) at the top centre, with one date or time-jump line under it ("August 18 / 1503", "A few days later"), updated in place.
+- A tiny bust of the current subject sits in the top-right corner: scene `ch:{t, icon, small:1}`.
+- There is no bold title row and no chapter grid.
+
+**Chapter opening**
+1. **Bust carousel:** big head-and-shoulders busts with the name underneath. The old one slides out left and the new one slides in from the right over 0.3 s, then holds about 1.5 s (`carousel_items`).
+2. Cut to a **framed archival painting** of the subject on the left (`photo` with `frame:1`).
+3. The small cartoon character **rises from the bottom edge** beside it.
+4. Cut to the big anchor while the painting **shrinks into a top-right inset** and stays there (`chapter_open`).
+
+**Anchor**
+- Big and waist-up at the left, about 85–100 % of frame height, staying through the chapter.
+- Their mood changes by **pose swaps** in the same spot: angry (red face), sick (green, thermometer), shocked, pointing, arms out, crossed arms, costume changes.
+- Ask the pack for these poses. Only if one is missing, use `tint:'red'` or `tint:'green'` on the same drawing.
+
+**Supporting characters**
+- 0–2 at a time, at 50–70 % of the anchor's height. They **rise from the bottom edge** (`in:'rise'`) or slide in from the right, facing the anchor.
+- **Recurring cast:**
+  - a **narrator/historian** with glasses and a book, for "according to…", with a **quote card** (parchment, handwritten);
+  - a **plain white figure** for "some say" and competing accounts;
+  - clergy rows, soldiers and crowds.
+- Name them with **pointer labels**: `lab` plus `ptr:60` draws a short name with a thin line down to the figure.
+
+**Content**
+- **1–4 items, spaced apart** in the free right two-thirds, not touching (`Slots`), at 15–25 % of frame height.
+- **Item types:**
+  - flat icons;
+  - framed paintings;
+  - oval soft photos for buildings and places;
+  - framed maps with the region in red;
+  - flags.
+- A thrown or handed prop **flies and grows** into place (`in:'grow'`), like the tiara landing in the hands, and is then swapped for the costume pose.
+
+**Words**
+- Words and numbers stand alone in bold comic lettering, 50–64 px, and fade and slide in (`in:'fade'`): "5 months", "aged 45", "3 POPES", "10,000s".
+- **Emphasis words are crimson** (`#B5123E`): "DEBT", "GUILTY", "massacred", "CHILDREN".
+- Group names are small caps labels ("PEASANTS · KNIGHTS").
+
+**Counts**
+- Repeat the icon one by one across the spoken phrase (`count_grid`: 26 hats about 0.13 s apart, 4 donkeys in a 2×2 grid, rows of skulls), with the number beside them.
+
+**Accents**
+- A red brush X for false or cancelled things.
+- A curved red arrow for transfers.
+- Pixelation for censored images.
+- Dizzy stars and sweat drops on reactions.
+
+**Recurring beats**
+- **Death:** bed, then a date in the header, then "aged NN", then competing accounts (white figure plus poison bottle), then a tomb.
+- **Mid-video:** like and subscribe icons while the anchor gives a thumbs-up.
+- **Ending:** the carousel to the next subject.
+
+**Motion (measured at 30 fps)**
+
+| Motion | Engine | Timing |
+|---|---|---|
+| Rise from the bottom edge | `in:'rise'` | 0.2 s, small overshoot |
+| Slide in from the right | `in:'right'` | 0.3 s, eased out |
+| Text fade and slide | `in:'fade'` | 0.1 s, 40 px |
+| Prop flies and grows | `in:'grow'` | 0.27 s |
+| Shrink a map or painting into a corner inset | `mv:'t,dx,dy,0.5'` | 0.27 s; keep it there |
+| Icons, pose swaps and exits | — | one frame, hard cut |
+
+**Pacing**
+- **About 1 event per second.** The median gap is 0.97 s (p25–p75: 0.63–1.51 s).
+- Every pictured noun or number lands 0.1–0.2 s before its word.
+- The anchor carries through cuts; items leave on the cut.
+
+
+## Profile A: how a scene is built (v6, from a deep re-read of clips 01–05)
 Look at `references/scene_build/clip01_cluster.jpg` and `clip05_cluster.jpg`. The measurements are in `reference_analysis/clips_deep/README.md` in the repo.
 
 **What went wrong in v5.** v5 scattered about 6 separate islands per scene with roughly 90 px of blue between them. The references build **one or two touching clusters**: they need about 2 groups and 18–36 px to merge them.
@@ -36,14 +130,14 @@ Look at `references/scene_build/clip01_cluster.jpg` and `clip05_cluster.jpg`. Th
 
 `examples/buffet_build_board_v6_cluster.py` implements this in its v6 layout block (`try_pack`/`pack`: top-left adjacency packing with a shrink-to-fit loop). The v5 template builder is kept only for history.
 
-## Chapter framing (v7; clips 01–07 of `Claude_Animation_Reference_Clips.zip`, see `reference_analysis/clips14/README.md`)
+## Profile A: chapter framing (v7; clips 01–07 of `Claude_Animation_Reference_Clips.zip`, see `reference_analysis/clips14/README.md`)
 1. **Chapter grid.** Tiles are isolated illustrated objects from the pack with a bold label underneath, no photo frames (index scene `tiles:[{icon,t}]`). Hold the grid 6 frames, push in over 14 frames, then hard-cut to the chapter.
 2. **Chapter title.** Every scene carries `ch:{t,icon}`: a bold all-caps title (font class `comic`, about 72 px) at the top centre, with the chapter icon in the top-right corner. The scene's own header drops below it as a small sub-header. Don't repeat the chapter title as a sub-header.
 3. **Date cards.** Before a dated story, show a big centred date alone for about 1.3 s ("September 2018"), then build the scene.
 4. **Elements still come one by one into one tight cluster** beside the anchor (v6 rules above). If the next item doesn't fit, the earlier group shrinks toward the top-left.
 
-## Measured reference rules (read `references/Explainer_Motion_and_Style_Guide.md` first)
-These rules come from a frame-by-frame analysis of two full reference videos: 82,317 frames, 2,606 events (`reference_analysis/` in the repo). **They override anything below that conflicts with them.**
+## Profile A: measured reference rules (read `references/Explainer_Motion_and_Style_Guide.md` first)
+These rules come from a frame-by-frame analysis of two full reference videos: 82,317 frames, 2,606 events (`reference_analysis/` in the repo). **For profile A they override anything below that conflicts with them.** Profile B's measured motion table above replaces the appearance and pacing rules here.
 
 **Appearance**
 - **Things appear whole in a single frame.** 79 % of all reference events are one-frame placements or swaps. In the engine, `img` and plain counters render at full size from their first frame.
@@ -94,7 +188,7 @@ To analyse a new reference video, use `scripts/reference_analysis/`:
 5. `audio_feat.py` + `sfx_cand.py` for audio, with the chance-level test.
 6. `build_csv.py` to write `frames.csv` and `events.csv`.
 
-## The look (read straight off the reference clips)
+## Profile A: the look (read straight off the reference clips)
 
 **Background**
 - Flat pale sky blue `#BFE6F5`, nothing else.
@@ -141,7 +235,7 @@ To analyse a new reference video, use `scripts/reference_analysis/`:
 ## Pacing rules (from the user's feedback)
 1. **Sync:** time every element to its word with forced alignment (step 3), and have it land **0.15 s before** the word.
 2. **No empty frames:** every beat opens with the anchor (and usually the first element) already on screen.
-3. **Busy, not crowded:** something new every 1–2 s, with no more than about 3.5 s without a change. Each element has its own space, and the auto-layout guarantees it.
+3. **Busy, not crowded:** something new every 1–2 s (profile B: about every 1 s), with no more than about 3.5 s without a change. Each element has its own space, and the auto-layout guarantees it.
 4. **Sound effects only on key hits:** stamp, ching (money), crash, ding, clang. About 2–3 per minute at most.
 5. **Archive images where real places, things or people appear:** Wikimedia Commons public-domain or CC images, credited in the caption, with `meta.json` kept. If downloads fail, use the closest illustrated plate and swap in the photo later.
 6. **Reenactments:** add the pack's "illustrated reenactment" tag bottom-right on scenes depicting real people.
@@ -243,6 +337,11 @@ scene('script phrase that starts the beat', ('Subject', 'date / place', 'context
 - Tell the user the editor link, what changed, and anything still pending.
 
 ## Good judgment calls
+- **Asset request for profile B.** Ask the pack for:
+  - a **pose set per main character**: neutral, angry, shocked, sick, pointing, arms out, and each costume stage;
+  - a **head-and-shoulders bust** per chapter subject for the carousel;
+  - the **narrator/historian**, the **plain white figure**, small crowd, clergy and soldier rows;
+  - a bed, a tomb and a quote-card parchment.
 - The pack is the cast. Never restyle or invent characters. If a figure is missing, use the mascot or a prop.
 - Real copy only. Every number on screen is in the script, and labels may simplify but never add a statistic.
 - Don't put a real person's words in a generic character's speech bubble. A CEO quote goes in as on-screen text, not from a stand-in.
@@ -259,10 +358,22 @@ scene('script phrase that starts the beat', ('Subject', 'date / place', 'context
   - structure and sound: chapter, sfx.
 
   Every kind also takes `in`, `mv` and `out`. Scenes take `tr` (cut/slide/up/wipe), `z` (zoom punches) and `cam` (push).
+  - **`in` values:** `pop`, `left`, `right`, `up`, `down`. Profile B adds:
+    - `rise`: from below the frame; `rh` sets the travel;
+    - `fade`: text fade and slide;
+    - `grow`: scale-in.
+  - **`img` options:** `ptr` for a pointer label line, and `tint` (`red` or `green`) as a fallback for a missing reaction pose.
+  - **`photo` options:** `frame:1` for a framed painting, `oval:1` for a soft oval.
+  - **Scenes:** `ch.small:1` for profile B's small header with the corner bust.
+  - **`index` scenes:** `tw`, `th`, `gx`, `gy`, `fs` and `zmax` for wide portrait grids.
 - **`scripts/`:** library build, transcription, rough and forced alignment, capture, check sheet, mix, SFX synthesis.
 - **`examples/`**
   - `buffet_build_board_v3_clip_style.py`: **the current reference**;
   - the older Perseus and Buffet v2 (Vox-heavy) builders;
   - the original vox skill.
-- **`references/`:** two-frames-per-second contact sheets of the user's five reference clips.
+- **`references/`**
+  - two-frames-per-second contact sheets of the user's five profile A clips;
+  - **`references/popes/`**: profile B contact sheets, overviews and 30 fps motion strips.
+- **`examples/popes_style_helpers.py`:** profile B builders (slots, rise, fade text, grow, count grid, carousel, chapter opening, framed painting inset).
+- **`scripts/reference_analysis/`:** also holds `ext_popes.sh`, `psheet.py`, `pstats.py` and `ps_clip.py`, the quick pipeline for a folder of short clips (frames → sheets → pacing stats → narration sync).
 - **`sfx/`:** stamp, ching, crash, ding, pop, swish, whoosh, clang, crack, splash, rewind.
