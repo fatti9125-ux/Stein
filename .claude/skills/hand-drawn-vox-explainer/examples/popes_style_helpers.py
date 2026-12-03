@@ -1,4 +1,5 @@
-"""Profile B helpers ("Evil Popes" clips): spaced slots, animated entrances, bust carousel.
+"""Profile B helpers ("Evil Popes" clips): spaced slots, measured entrances, bust carousel, character changes, effect marks.
+Render profile B at 30 fps (storyboard fps:30): entrances move on ones, make-room moves on twos.
 
 Analysis: reference_analysis/evil_popes/README.md in the repo; sheets in references/popes/.
 These functions return engine items (dicts) for engine/index.html. `t` values are absolute
@@ -31,7 +32,9 @@ class Slots:
 
 
 def rise(a, t, x, h, y=1040, lab=None, ptr=0, out=None):
-    """A supporting character rises from below the bottom edge (0.2 s, small overshoot)."""
+    """A supporting character rises from below the bottom edge: 8 frames at 30 fps, quadratic ease-out,
+    starting tilted ~12 deg and straightening, NO overshoot (measured in 091/100/112/132).
+    Rising is the special entrance; most characters simply cut in (use icon()/a plain img for that)."""
     d = dict(k='img', a=a, x=x, y=y, h=h, at=t, **{'in': 'rise'})
     if lab: d.update(lab=lab, ptr=ptr or 0, ls=38)
     if out is not None: d['out'] = out
@@ -41,8 +44,9 @@ def rise(a, t, x, h, y=1040, lab=None, ptr=0, out=None):
 def anchor(a, t, tint=None, out=None, first=False, mood=None):
     """The anchor. Swap poses by ending one drawing (out=t) and starting the next one at the same spot with noPop;
     exits are hard cuts (cutOut), as in the clips.
-    mood='angry'|'sick' uses the recoloured drawing '<a>@angry' / '<a>@sick' made by scripts/make_mood_variants.py.
-    tint='red'|'green' (a soft overlay on the head) is the last-resort fallback only."""
+    mood='angry'|'sick' uses '<a>@angry' / '<a>@sick' from scripts/make_mood_variants.py - a skin recolour only,
+    so pass an ANGRY drawing as `a` to get its peak-rage red version; a recoloured neutral face is not angry.
+    tint is deprecated (a soft overlay; the clips never do it)."""
     d = dict(k='img', a=f'{a}@{mood}' if mood else a, at=t, noPop=0 if first else 1, cutOut=1, **ANCHOR)
     if tint: d['tint'] = tint
     if out is not None: d['out'] = out
@@ -59,7 +63,8 @@ def icon(a, t, slot, h=240, lab=None, ptr=0, grow=False):
 
 
 def fade_text(txt, t, slot, size=60, red=False):
-    """A standalone bold word or number: fades in while sliding about 40 px left (0.1 s)."""
+    """A headline number, age or crimson key word: shrinks from 1.7x to 1x about its centre while fading in
+    (opaque after 3 frames, settled by frame 7). Small labels and dates use cut_text instead."""
     x, y = slot
     d = dict(k='text', t=txt, x=x, y=y, size=size, cls='comic', at=t, **{'in': 'fade'})
     if red: d['color'] = INK_RED
@@ -80,9 +85,18 @@ def place_photo(a, t, slot, w=360):
     return dict(k='photo', a=a, x=x, y=y, w=w, oval=1, at=t)
 
 
-def count_grid(a, n, t0, t1, x0=900, y0=230, cols=8, size=70, gap=26):
-    """Repeat an icon n times, one by one between t0 and t1, in rows. Put the big number next to it."""
-    st = (t1 - t0) / max(1, n - 1)
+def cut_text(txt, t, slot, size=46, red=False):
+    """Small labels, place names and dates: they just cut in (one frame)."""
+    x, y = slot
+    d = dict(k='text', t=txt, x=x, y=y, size=size, cls='comic', at=t, noPop=1, cutOut=1)
+    if red: d['color'] = INK_RED
+    return d
+
+
+def count_grid(a, n, t0, t1=None, x0=900, y0=230, cols=8, size=70, gap=26, step=0.133):
+    """Repeat an icon n times in rows, one new icon every 4 frames (0.133 s, measured in every group).
+    Pass t1 only to squeeze a long count into a phrase. Put the big number next to it."""
+    st = (t1 - t0) / max(1, n - 1) if t1 is not None else step
     out = []
     for i in range(n):
         out.append(dict(k='img', a=a, x=x0 + (i % cols) * (size + gap), y=y0 + (i // cols) * (size + gap) + size, h=size,
@@ -90,28 +104,43 @@ def count_grid(a, n, t0, t1, x0=900, y0=230, cols=8, size=70, gap=26):
     return out
 
 
-def carousel_items(prev_bust, prev_name, bust, name, t_slide, y=600, h=540):
-    """A chapter change. The old bust and name slide out left while the new ones slide in from the right (0.3 s).
-    Put these in a scene that starts about 1.2 s before t_slide and ends about 1.5 s after it."""
-    mv = f'{t_slide},-1300,0,1'
-    return [dict(k='img', a=prev_bust, x=960, y=y, h=h, center=1, still=1, noPop=1, at=0, mv=mv),
-            dict(k='text', t=prev_name, x=960, y=y + h / 2 + 90, size=56, cls='comic', at=0, mv=mv),
-            dict(k='img', a=bust, x=960, y=y, h=h, center=1, still=1, at=t_slide, **{'in': 'right'}),
-            dict(k='text', t=name, x=960, y=y + h / 2 + 90, size=56, cls='comic', at=t_slide, **{'in': 'right'})]
+def carousel_items(prev_bust, prev_name, bust, name, t_slide, y=600, h=540, t0=0, gap=945):
+    """A chapter change. The busts stand in a row 945 px apart (the next one already peeks in at the right edge);
+    at t_slide the whole row pans left one slot, LINEAR, 0.3 s (70 px/frame at 720p, measured in 5 cases), and
+    stops dead. The old bust ends half off the left edge. Scene: starts ~1.2 s before t_slide, ends ~1.5 s after."""
+    mv = f'{t_slide},{-gap},0,1'
+    row = []
+    for bx, a, nm in ((960, prev_bust, prev_name), (960 + gap, bust, name)):
+        row += [dict(k='img', a=a, x=bx, y=y, h=h, center=1, still=1, noPop=1, at=t0, mv=mv, mvLin=1),
+                dict(k='text', t=nm, x=bx, y=y + h / 2 + 90, size=56, cls='comic', noPop=1, at=t0, mv=mv, mvLin=1)]
+    return row
 
 
-def chapter_open(paint, small_char, big_char, t0, t_big):
-    """The framed painting at the left, then the small character rises beside it.
-    At t_big, cut to the big anchor while the painting shrinks to the top-right inset."""
-    return [painting(paint, t0, inset_at=t_big),
-            dict(k='img', a=small_char, x=520, y=760, h=430, at=round(t0 + 0.3, 2), out=t_big, **{'in': 'rise'}),
-            anchor(big_char, t_big, first=True)]
+def chapter_open(paint, small_char, big_char, t0, t_big, rise_small=False):
+    """The framed painting at the left, the small full-figure character cuts in beside it (rises only sometimes),
+    then at t_big the small figure cuts out, the stage holds ~0.2 s with just the painting, and the big anchor cuts in
+    while the painting shrinks to the top-right inset (on twos)."""
+    small = dict(k='img', a=small_char, x=520, y=760, h=430, at=round(t0 + 0.3, 2), out=t_big, cutOut=1, noPop=1)
+    if rise_small: small['in'] = 'rise'
+    return [painting(paint, t0, inset_at=t_big), small, anchor(big_char, round(t_big + 0.2, 2), first=True)]
 
 
 def red_x(slot, t, size=130):
-    """A red brush X over whatever is in this slot (false or cancelled). size is half the X's width."""
+    """A crimson X over whatever is in this slot (false or cancelled): two straight flat bars, whole on one frame.
+    size is half the X's width."""
     x, y = slot
-    return dict(k='xmark', x=x, y=y, s=size, at=t)
+    return dict(k='xmark', x=x, y=y, s=size, at=t, snap=1, noPop=1)
+
+
+def fx_mark(kind, head_xy, head_w, t, out=None):
+    """Static effect marks drawn on/around a head (they never move in the clips; they come and go with the pose):
+    'sweat' (worry, fear, sickness), 'stars' (dizzy ring + stars), 'steam' (rage puffs at the ears),
+    'shake' (head-shake arcs: refusal), 'stink' (green lines: long dead), 'vein' (anger mark), 'zigzag' (stroke).
+    head_xy = centre of the head in frame px, head_w = head width in px. Give it the same out as the pose."""
+    x, y = head_xy
+    d = dict(k='fx', kind=kind, x=x, y=y, s=head_w, at=t, noPop=1, cutOut=1)
+    if out is not None: d['out'] = out
+    return d
 
 
 def curved_arrow(x1, y1, x2, y2, t, bend=40):
@@ -124,13 +153,15 @@ def curved_arrow(x1, y1, x2, y2, t, bend=40):
 # "Character changes"). Every one of these is a swap of separate drawings, never a fade or a wipe.
 # ---------------------------------------------------------------------------------------------
 
-def mood_swap(a, t0, t_mood, t_back=None, mood='angry', end=None, **pos):
-    """Face goes angry-red / sick-green on ONE frame at t_mood (and back on one frame at t_back).
-    Returns the base pose up to t_mood, the mood drawing from t_mood, and the base again from t_back.
-    Clips 014/018 (angry, flat #F65A5A skin) and 006 (sick, flat #B4DCB4 skin, plus sweat and a thermometer)."""
+def mood_swap(a, t0, t_mood, t_back=None, mood_a=None, mood='angry', end=None, **pos):
+    """One-frame swap to a DIFFERENT DRAWING for the mood, and back on one frame at t_back.
+    mood_a = the pack's expression drawing (angry: V-brows, dot eyes, open shouting mouth with teeth/tongue,
+    fist or pointing arm; sick: tilted-up brows, droopy lids, sweat, thermometer). Recolouring the neutral
+    drawing is NOT an angry face. Without mood_a it falls back to '<a>@<mood>' from make_mood_variants.py,
+    which only changes skin colour - only acceptable on an already-angry drawing (peak-rage red)."""
     P = dict(ANCHOR, **pos)
     it = [dict(k='img', a=a, at=t0, out=t_mood, noPop=1, cutOut=1, **P),
-          dict(k='img', a=f'{a}@{mood}', at=t_mood, noPop=1, cutOut=1, **P)]
+          dict(k='img', a=mood_a or f'{a}@{mood}', at=t_mood, noPop=1, cutOut=1, **P)]
     if t_back is not None:
         it[1]['out'] = t_back
         it.append(dict(k='img', a=a, at=t_back, noPop=1, cutOut=1, **P))
@@ -165,7 +196,7 @@ def empty_bed_then_fill(bed_a, filled_a, t_bed, t_fill, x, y, h):
 
 def push_in(item, t, scale=1.28, dx=0, dy=0):
     """Clip 006: right after a cut to the sick anchor, the drawing scales up ~1.0 -> 1.29 over 0.27 s
-    (ease in-out, stepped on twos = 15 fps) to stress the moment. Adds a move to the item's mv list."""
+    (ease in-out, stepped on twos, like every make-room move) to stress the moment."""
     mv = f'{round(t, 2)},{dx},{dy},{scale}'
     item['mv'] = f"{item['mv']};{mv}" if item.get('mv') else mv
     return item
@@ -181,8 +212,9 @@ def reflow(items, t, moves):
 
 
 def prop_to_pose(prop_a, old_anchor, costume_a, t, hand_xy, head_xy, size=90):
-    """Clip 026 (tiara): the prop appears small at the hand, grows and flies to the head over ~0.33 s
-    (10 frames), and on the frame it arrives the prop disappears and the anchor swaps to the costume pose."""
+    """Clips 026/076/126/134 (tiara, red hat, horns): the prop pops in, then flies and grows 1.6-4x onto the
+    character over 8-10 frames ON ONES (it lands on the face, chest or hands, not always the head); on the next
+    frame the prop disappears and the anchor swaps to the costume drawing (often with a new expression too)."""
     (hx, hy), (tx, ty) = hand_xy, head_xy
     prop = dict(k='img', a=prop_a, x=hx, y=hy, h=size, center=1, at=t, out=round(t + 0.33, 2), cutOut=1,
                 mv=f'{round(t + 0.05, 2)},{tx - hx},{ty - hy},2.2', **{'in': 'grow'})

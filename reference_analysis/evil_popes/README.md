@@ -77,14 +77,14 @@ Every noun or number that gets a picture lands just before it is spoken.
 - **Kinds of item:**
   - flat icons (keys, money bag, bell, dice, wine, crown, lungs, gavel, coffin, bed);
   - framed or feathered archive images (paintings are framed rectangles, buildings and places are soft ovals);
-  - framed maps with the region in red;
+  - maps: unframed cream silhouettes with a red dot and a red place name;
   - flags.
 
 ### Words
 - Words stand alone in bold black comic lettering, about 50–64 px: "5 months", "~70 years", "aged 45", "3 POPES", "10,000s".
 - **Emphasis words are dark crimson** (`#B5123E`): "DEBT", "CHILDREN", "massacred", "GUILTY", "Rome".
 - Small labels in caps name groups ("PEASANTS", "KNIGHTS").
-- **Pointer labels:** a short name above a figure with a thin black line down to it ("Cesare", "Lucrezia", "papal master of ceremonies", "Lorenzo the Magnificent", "German king").
+- **Pointer labels:** a short bold name above a figure with a crimson line and small arrowhead running into its head ("Cesare", "Lucrezia", "papal master of ceremonies", "Lorenzo the Magnificent", "German king").
 
 ### Counts
 - Counts are shown by **repeating the icon**: 4 donkeys in a 2×2 grid; 26 red hats appearing one by one in rows (about 0.13 s apart, across the spoken phrase); rows of skulls, knights or clergy.
@@ -103,18 +103,44 @@ Every noun or number that gets a picture lands just before it is spoken.
 ### Mid-video
 - Like, subscribe and YouTube icons with "SUBSCRIBE", while the anchor gives a thumbs-up (clip 016).
 
-## Motion (measured from the 30 fps strips)
+## Motion (third pass: every frame of all 141 clips, measured)
+The second and third passes corrected the first. Per-clip notes are in `watch/g1–g5.md` (clips 001–028, 029–056, 057–084, 085–112, 113–141).
 
 | Motion | What happens | Timing |
 |---|---|---|
-| **Rise from bottom** (characters) | Slides up from below the bottom edge with a small overshoot and settle | 4–6 frames, about 0.13–0.2 s, eased out |
-| **Slide from the right edge** (second character, carousel) | Horizontal slide | about 0.3 s, eased out |
-| **Text fade-slide** | Opacity 0 → 1 while sliding about 40 px leftward | 3 frames, about 0.1 s |
-| **Icon appear** | Mostly a one-frame cut-in. Props "thrown" at a character fly and grow into place (the tiara grows from small mid-frame into the hands) | about 0.3 s |
-| **Shrink to inset** | A finished map or portrait scales down and slides to a corner instead of disappearing (map → bottom-right, painting → top-right) | 0.3–0.5 s |
-| **Exit** | Hard cut. Items vanish in one frame when the beat changes; the anchor stays | 1 frame |
-| **Pose swap** | One-frame replacement at the same spot | 1 frame |
-| **Squash and stretch gags** | A swollen body squeezes into a coffin; a statue head falls off; a hat flies off a running figure | short keyed motions |
+| **Rise from bottom** (characters) | Slides up from below the edge, starting tilted 10–20° and straightening. The curve is identical every time: 588 → 461 → 354 → 266 → 198 → 149 → 120 → 110 px at 720p, a quadratic ease-out. **No overshoot.** Most characters simply cut in instead. | 8 frames on ones |
+| **Headline word or number** | Shrinks from about 1.7× to 1× around its centre while fading in. Opaque after 3 frames, settled by frame 7. **No sideways slide.** About half of the big words; small labels and dates cut in. | 7 frames on ones |
+| **Bust carousel** | A row of busts pans left one slot at a **constant** 70 px per frame, then stops dead. | 9–10 frames, linear |
+| **Prop onto a character** | Pops in, then flies and grows 1.6–4× onto the face, chest or hands, followed by a one-frame swap to the costume drawing. | 8–10 frames on ones |
+| **Make room, inset shrink, push-in, anchor reframing** | Slide, scale or grow to the new spot, eased in and out. | 6–10 frames **on twos** |
+| **Character slides** (thieves, a captive, a money bag) | Slide in from an edge; one long linear drift (105 rider). | on ones |
+| **Quote card** | Sometimes flies up from below while rotating; otherwise cuts in. | 6–9 frames |
+| **Count icons** | One new icon every 4 frames. | 0.133 s each |
+| **Icons, X marks, arrows, pointer labels, effect marks** | Cut in whole. The red X is two straight flat crimson bars, not brush strokes drawn on. | 1 frame |
+| **Pose, expression or costume change** | A different drawing cuts in, sometimes at a new scale. | 1 frame |
+| **Scene reset** | Items cut out; often 1–7 fully blank frames (header and inset kept) before the new layout. | 1 frame plus a gap |
+| **Looping effects** (rare) | A bell's vibration arcs pulse on a 10-frame cycle; a lightning bolt pulses on threes. | — |
+
+## Expressions (third pass)
+- Every mood change is a one-frame cut to a separately drawn face and pose, about 120 in all. None is a recolour, tween or shake.
+- **Angry:**
+  - a steep V brow (sometimes with crease ticks), dot eyes or bulging eyes with tiny pupils;
+  - a wide shouting mouth with a dark-red inside, teeth and tongue;
+  - a pointing arm or fists.
+  - About 3 in 4 angry drawings keep a white face.
+- **Red skin** is a separate peak-rage drawing, held static for the whole beat. Colours seen: `#F95B5A`, `#F65A5A`, `#E08982`, `#F38E8C`, `#F27457`, and one soft pink gradient.
+- **Sick:** green skin (`#B4D8B8`, `#AFD4A4`, `#CAD8A3`, `#CDE3BA`), brows tilted up at the inner ends, drooping lids, sweat drops, a thermometer.
+- **Shocked:** raised brows, round eyes, "O" mouth, hands on the cheeks.
+- **Scared:** brows up in the middle, a wavy mouth, light-blue sweat drops.
+- **Smug:** slanted brows and a smirk.
+- **Refusal:** crossed arms, a zig-zag mouth and head-shake arcs.
+- **Dizzy or stroke:** spiral or X eyes, an orbit ring with stars.
+- **Dead:** X eyes.
+- **Effect marks** are drawn into the pose and never move. Sweat drops are by far the most common; the dizzy ring, head-shake arcs, stink lines, steam (once) and an anger vein (once) also appear. Shake lines, tears, blush and "!" marks never appear.
+- **Graphics corrections:**
+  - pointer-label lines are crimson with a small arrowhead running into the head, not thin black lines;
+  - maps are unframed cream silhouettes with a red dot and a red place name.
+- Crops: `.claude/skills/hand-drawn-vox-explainer/references/popes/expressions/`.
 
 ## Character changes (second pass, every frame)
 
@@ -126,7 +152,7 @@ Every noun or number that gets a picture lands just before it is spoken.
 
 | Change | Clip / frames | What actually happens |
 |---|---|---|
-| Face turns red (angry) | 014 f193→f194; 018; 026 | One-frame swap to a separate drawing. Skin is flat `#F65A5A`; the pose changes too (shouting, pointing). It stays red for the whole beat. |
+| Face turns red (peak rage) | 014 f193→f194; 018; 065; 127 | One-frame swap to a separate, angrier drawing. The **expression** (V brows, shouting mouth, fists or pointing) carries the anger; the flat red skin only marks the peak. |
 | Face turns green (sick) | 006 f208→f209 | One-frame swap of both sick characters at once. Skin is flat sage `#B4DCB4`–`#CCDCA4`, with sweat drops and a thermometer in the mouth. A thermometer prop cuts in on the same frame; the header already reads "A few days later". |
 | Recovers (green → normal) | 006 f237→f238 | One-frame swap back, while a portrait cuts in. |
 | Push-in | 006 f231–f239 | After a cut to a closer drawing, height goes 472→492→540→588→609 px: about ×1.29 in 0.27 s, eased in and out, stepping every 2 frames. |
@@ -135,16 +161,16 @@ Every noun or number that gets a picture lands just before it is spoken.
 | Robed → stripped corpse | 099 f337→f338 | One-frame swap in exactly the same place. |
 | Prop → costume | 026 f259→f269 | The tiara appears at the hand, then grows and moves to the head over 10 frames. On arrival it vanishes and the anchor swaps to the wearing-it pose. |
 | Make room | 045 f61–f67; 099 f384–f392 | The medallion and bed, or the portrait, slide and shrink to new spots over 0.2–0.27 s, on twos. |
-| Figure in a doorway | 132 f360–f364 | The door and figure rise from the bottom together, with overshoot, over about 5 frames. |
+| Figure in a doorway | 132 f360–f367 | The door and figure rise from the bottom together in 8 frames, with an ease-out and **no overshoot** (top edge 623 → 528 → 447 → 380 → 329 → 292 → 270 → 262 px). |
 
 **Conclusions**
 - Nothing in the clips fades, wipes or "drops" a colour onto a character. Moods, health and bed states are **separate drawings swapped on one frame**, and the bed swap has a 1–3 frame blank between the two.
-- When a pack lacks these drawings, `scripts/make_mood_variants.py` recolours the skin of the drawing the user did supply to the same flat colours. The engine's old head tint is only a last resort.
-- All animated moves step on twos (15 fps).
+- A recolour is not an expression. `scripts/make_mood_variants.py` is only for making the red peak-rage version of an **angry** drawing; a neutral face turned red still looks calm.
+- Only make-room moves step on twos. Entrances and thrown props move on ones (30 fps).
 
 ## What changed against the earlier rules
 1. Composition is **sparse and spaced**, not one tight touching cluster.
-2. **Entrances animate:** characters rise or slide in, text fades and slides, and thrown props grow in.
+2. **Some entrances animate:** characters sometimes rise (8 frames, no overshoot), headline words shrink and fade in, and thrown props fly and grow onto the character. Everything else cuts.
 3. **Big bold words and coloured emphasis words are used.** The earlier rule "no giant numbers or red words" doesn't hold for this style.
 4. Chapters open with a **bust carousel**, not an index grid, and the header is small with no bold title row.
 5. Pacing is faster: about 1 event per second.

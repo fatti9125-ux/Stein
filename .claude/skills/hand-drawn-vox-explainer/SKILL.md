@@ -39,131 +39,169 @@ Helpers for every rule below are in `examples/popes_style_helpers.py`.
 - There is no bold title row and no chapter grid.
 
 **Chapter opening**
-1. **Bust carousel:** big head-and-shoulders busts with the name underneath. The old one slides out left and the new one slides in from the right over 0.3 s, then holds about 1.5 s (`carousel_items`).
+1. **Bust carousel** (`carousel_items`).
+   - Big head-and-shoulders busts with the name underneath stand in a row about 945 px apart, so the next bust already peeks in at the right edge.
+   - The whole row pans left one slot: **linear, 0.3 s (70 px per frame at 720p), stopping dead** (measured in 5 cases). Then it holds about 1.5 s.
+   - Clip 001 instead zooms in from a grid of busts.
 2. Cut to a **framed archival painting** of the subject on the left (`photo` with `frame:1`).
-3. The small cartoon character **rises from the bottom edge** beside it.
-4. Cut to the big anchor while the painting **shrinks into a top-right inset** and stays there (`chapter_open`).
+3. The small full-figure character **cuts in** beside it. It rises from the bottom in only a few chapters.
+4. The stage clears for 6–8 frames, then the big anchor cuts in while the painting **shrinks into a top-right inset**, on twos (`chapter_open`). Many chapters skip the inset and just keep the portrait.
 
 **Anchor**
-- Big and waist-up at the left, about 85–100 % of frame height, staying through the chapter.
-- Their mood changes by **pose swaps** in the same spot: angry (red face), sick (green, thermometer), shocked, pointing, arms out, crossed arms, costume changes.
-- Ask the pack for these poses. If angry or sick is missing, make it with `scripts/make_mood_variants.py` (below). `tint:'red'`/`'green'` is the last resort.
+- Big and waist-up at the left, about 85–100 % of frame height, staying through the chapter. It is sometimes absent, or replaced mid-chapter by another character.
+- After a scene clears, the anchor can drift 10–25 px into its new spot over 8 frames.
+- **Every mood, pose or costume change is a one-frame cut to a different drawing.** About 120 changes across all 141 clips; none fades, tweens, wobbles or shakes. About a third also change scale (a closer bust, a full figure).
+- Swaps land on sentence boundaries or on the key word.
 
-**Character changes (frame by frame, all 141 clips; strips in `references/popes/changes/`)**
+**Expressions: what is drawn** (crops in `references/popes/expressions/`)
 
-Every change to a character is a **swap to a separately drawn picture on one frame**. Nothing fades, wipes, morphs or "drops" colour onto the face. Each strip below is every frame at 30 fps.
+The **face drawing** carries the mood. Colour is secondary.
 
-1. **Face goes red (angry).**
-   - What happens: a one-frame swap to an angry drawing (`strip_014_6.jpg` f193→f194, `strip_018_0.jpg`).
-   - The skin (face, neck, ears, bare hands) is a **flat coral red `#F65A5A`**. Line art, hair, clothes and eyes stay as drawn.
-   - The angry pose usually differs too: brows angled, mouth open shouting, often a pointing arm. It can sit a little off the old spot.
-   - The face stays red for the whole beat, then swaps back on one frame.
-   - Engine: `mood_swap(a, t0, t_angry, t_back, 'angry')`.
-2. **Face goes green (sick).**
-   - What happens: a one-frame swap of **every sick character at once** (`strip_006_697.jpg` f208→f209: the pope and Cesare together). It lands on the word ("sick", "fever"), with the header already reading "A few days later".
-   - Skin is a **flat pale sage `#B4DCB4`** (up to `#CCDCA4`). Sweat drops, a thermometer in the mouth and droopy eyes are part of the drawing. A big thermometer prop cuts in on the same frame.
-   - **Recovery** is another one-frame swap back to the normal drawing (Cesare at f237→f238), on "survived".
-   - Engine: `mood_swap(..., mood='sick')`.
-3. **Push-in on the anchor** (`strip_006_zoom.jpg`).
-   - What happens: after a cut to a closer drawing, the anchor **scales up by about 1.0 → 1.29 over 0.27 s**, eased in and out.
-   - It moves on twos (15 fps steps). The measured heights were 472 → 492 → 540 → 588 → 609 px.
-   - Engine: `push_in(item, t, 1.28)`. Use it at most once a chapter, on the worst moment.
-4. **Bed poses** (sitting up sick ↔ lying down, asleep or dead): `strip_057_35.jpg`, `strip_045_45.jpg`, `strip_072_4.jpg`.
-   - The two bed pictures are **different drawings**, often a different bed and angle. The sitting one is 3/4 view with a yellow blanket and a cane; the lying one is a side view or a red bed.
-   - The swap: the old bed cuts out, the stage stays **empty for 1–3 frames (0.03–0.1 s)** while the portrait inset stays, then the new bed cuts in. The new bed usually sits a little lower or left and is a little bigger.
-   - The header date line changes on the same cut ("Early 1513" → "February 21 1513").
-   - Engine: `bed_swap(old_item, new_asset, t, gap=0.07)`. The reverse (lying → sitting up) is the same move.
-5. **Empty bed, then filled** (`strip_132_108.jpg`).
-   - The empty bed is placed first, on "in bed". On the key word it is replaced, on one frame, by the drawing of the character lying in it, with stroke or dizzy lines drawn in. The text ("a stroke?") cuts in on the same frame.
-   - Engine: `empty_bed_then_fill`.
-6. **Same body, new state** (`strip_099_112.jpg`). Robed corpses become stripped corpses on one frame, in exactly the same place.
-7. **Prop to costume** (`strip_026_87.jpg`).
-   - The tiara appears small at the pointing hand, then grows and flies toward the head over 10 frames (0.33 s).
-   - On the frame it arrives, the prop vanishes and the anchor swaps to the next pose already wearing it (arms out, smiling).
+- **Angry** (the most common mood):
+  - **brows:** a steep V meeting at the nose, sometimes with two crease ticks between them;
+  - **eyes:** small dots under angled lids, or bulging round eyes with tiny pupils;
+  - **mouth:** wide open and shouting, a dark-red inside with top teeth and a red tongue;
+  - **body:** a pointing arm, a raised fist, clenched fists, or a gavel, sword or cane; often leaning forward.
+  - **About 3 in 4 angry drawings keep a normal white or skin face.**
+- **Peak rage:** the same angry face drawn with **flat red skin**. It is a separate, even angrier drawing (widest mouth, fists, lean), used for the most heated beats and held completely static for the whole beat (3–25 s).
+  - The red varies: `#F95B5A` and `#F65A5A` coral (most), salmon-pink `#E08982`/`#F38E8C`, orange `#F27457`. Clip 056 has a soft pink gradient.
+  - Extra marks are rare: steam puffs at the ears (065), an anger vein (037).
+- **Sick:**
+  - flat green skin, sage `#B4D8B8`/`#AFD4A4` or yellow-green `#CAD8A3`/`#CDE3BA`;
+  - brows tilted up at the inner ends, drooping lids, a frown or wavy mouth;
+  - 3–5 sweat drops and a thermometer in the mouth.
+  - Every sick character swaps on the same frame. One version keeps a white face with closed eyes and sweat, plus a separate "fever" icon (three orange wavy strokes).
+- **Shocked:** brows raised high, wide round eyes with tiny pupils (or plain dots), a small "O" mouth or an open one with tongue, both palms on the cheeks or hands up and recoiling, often many small sweat drops.
+- **Scared, panicked or caught:**
+  - brows tilted up in the middle;
+  - 1–6 light-blue sweat drops;
+  - a wavy zig-zag grimace, a scream, or a tiny "o" mouth;
+  - palms out.
+- **Smug or scheming:** brows slanting down to the nose, a smirk or wavy smile, sideways eyes. Variants: a palms-up shrug, whistling, crossed arms.
+- **Refusal:** crossed arms, a zig-zag clenched mouth, and two pairs of curved head-shake arcs beside the head.
+- **Dizzy, hit, or a stroke:** spiral or X eyes, a zig-zag mouth or tongue out, and a blue orbit ring with 3 yellow stars above the head (a blue zigzag for a stroke).
+- **Dead:** X eyes, open mouth or tongue out. A long-dead body has a skull face with green stink lines.
+
+**Effect marks are part of the pose drawing and never animate.** They appear and disappear with the pose. Marks seen:
+- sweat drops (by far the most common);
+- the dizzy ring with stars;
+- head-shake arcs;
+- steam puffs (once);
+- an anger vein (once);
+- stink lines;
+- a blood splat;
+- devil horns.
+
+Never seen: shake or vibration lines on a body, tears, blush, "!" marks. The only moving effects are a bell's vibration arcs (10-frame pulse) and a lightning bolt pulsing on threes.
+
+**What this means for a pack.** Ask for expression drawings for each main character (see the asset request below). A recolour of a neutral drawing is **not** an angry face: the brows, eyes and mouth stay calm. Use what the pack has, in this order:
+1. **A real expression drawing**, swapped on one frame: `mood_swap(a, t0, t_mood, t_back, mood_a='H-...-angry')`.
+2. **Peak rage from an angry drawing:**
+   - run `scripts/make_mood_variants.py` on the **angry** drawing to get its flat-red version;
+   - swap neutral → angry → red-angry on the strongest beat.
+   - The script recolours only the skin and keeps clothes, hair and props. Check every result: lower `--tol` if hair turns red, raise it if the face is patchy.
+3. **No expression drawing at all:**
+   - do **not** recolour the neutral face;
+   - put the anger or fear into the beat instead: a crimson key word (`fade_text(..., red=True)`), a different existing pose, a second character reacting, `fx_mark('sweat'|'shake'|'stars', …)` where the mark fits a calm face (sweat on worry, stars on a blow, head-shake on refusal);
+   - and tell the user which expression drawings are missing.
+
+**Other character changes** (strips in `references/popes/changes/`)
+1. **Push-in on the anchor** (`strip_006_zoom.jpg`).
+   - After a cut to a closer drawing, the anchor scales **1.0 → 1.29 over 0.27 s**, eased in and out, on twos. The measured heights were 472 → 492 → 540 → 588 → 609 px.
+   - Engine: `push_in(item, t, 1.28)`. Use it at most once a chapter.
+2. **Bed poses**, sitting up sick ↔ lying (`strip_057_35.jpg`, `strip_045_45.jpg`, `strip_072_4.jpg`).
+   - **Different drawings**, often a different bed and angle.
+   - The old bed cuts out, the stage stays **empty for 1–3 frames** (the portrait inset stays), then the new bed cuts in, a little lower and bigger.
+   - The header date changes on the same cut.
+   - Engine: `bed_swap(old_item, new_asset, t, gap=0.07)`.
+3. **Empty bed, then filled** (`strip_132_108.jpg`). The empty bed first; on the key word, a one-frame swap to the bed with the character lying in it (stroke marks drawn in), with the text cutting in on the same frame. Engine: `empty_bed_then_fill`.
+4. **Same body, new state** (`strip_099_112.jpg`): robed corpse → stripped corpse, one frame, same spot.
+5. **Prop to costume** (`strip_026_87.jpg`; also clips 076, 126 and 134).
+   - The prop (tiara, red hat, horns) pops in, then flies and grows 1.6–4× onto the character over 8–10 frames **on ones**. It lands on the face, chest or hands.
+   - The next frame, the prop is gone and the character is the costume drawing, often with a new expression too (furious → smug).
    - Engine: `prop_to_pose`.
-8. **Make room** (`strip_045_2.jpg`, `strip_099_127.jpg`). Items already on screen slide and shrink to new spots over 0.2–0.27 s, on twos, rather than cutting.
-   - Engine: `reflow(items, t, {i: (dx, dy, scale)})` adds to `mv`.
-9. **Second character with a door** (`strip_132_12.jpg`). The figure and its doorway rise together from the bottom edge, with overshoot, over about 5 frames (`in:'rise'`).
+6. **Make room** (`strip_045_2.jpg`, `strip_099_127.jpg`). Items on screen slide, shrink or grow to new spots over 6–10 frames **on twos**, eased in and out. Engine: `reflow(items, t, {i: (dx, dy, scale)})`.
 
-**Making mood drawings when the pack has none.** Run this for each anchor that needs a mood:
-
-```bash
-python3 scripts/make_mood_variants.py editor/assets/<id>.webp editor/assets --lib=editor/library.json
-```
-
-- It writes `<id>@angry.webp` and `<id>@sick.webp` and registers them in the library.
-- It samples the drawing's own skin colour in the head area and recolours only the pixels close to it, keeping light shading. Clothes, wood and gold of a similar hue stay as drawn.
-- Look at every result:
-  - lower `--tol` if hair or clothes turned colour (warm grey hair can);
-  - raise `--tol` if the face is patchy.
-- Then use `anchor(a, t, mood='angry')` or `mood_swap(...)`. Test sheet: `references/popes/changes/mood_variants_test.jpg`.
-- Pose drawings (shouting, sweating, thermometer) from the user are still better than a recolour. Ask for them in the asset request.
-
-**Exits are hard cuts.** In profile B, set `cutOut:1` on everything that leaves; the engine otherwise fades and shrinks over 0.22 s, which the clips never do. The helpers set it.
+**Exits are hard cuts.** Set `cutOut:1` on everything that leaves; the helpers do. Scene resets often show 1–7 fully blank frames, with the header and inset kept, before the new layout.
 
 **Supporting characters**
-- 0–2 at a time, at 50–70 % of the anchor's height. They **rise from the bottom edge** (`in:'rise'`) or slide in from the right, facing the anchor.
+- 0–2 at a time, at 50–70 % of the anchor's height, facing the anchor.
+- **Most cut in.** The special entrance is `in:'rise'`:
+  - 8 frames on ones, quadratic ease-out, **no overshoot**;
+  - it starts tilted about 12° and straightens (`rtilt`);
+  - the curve is identical every time: 588 → 461 → 354 → 266 → 198 → 149 → 120 → 110 px at 720p.
+  - A figure in a doorway rises together with the door.
+- Some slide in on ones (thieves, a captive, a money bag). Quote cards sometimes fly up from below while rotating (6–9 frames).
 - **Recurring cast:**
-  - a **narrator/historian** with glasses and a book, for "according to…", with a **quote card** (parchment, handwritten);
-  - a **plain white figure** for "some say" and competing accounts;
-  - clergy rows, soldiers and crowds.
-- Name them with **pointer labels**: `lab` plus `ptr:60` draws a short name with a thin line down to the figure.
+  - the **narrator/historian** with glasses and a book for "according to…", with a **quote card** (torn parchment, handwriting);
+  - the **plain white figure** for "some say";
+  - clergy rows, soldiers, crowds.
+- **Pointer labels:**
+  - a bold black comic name;
+  - a **crimson line with a small arrowhead** that runs into the figure's head, often slanted;
+  - `lab`, `ptr:70`, `ptx` (label offset) and `phx`/`phy` (arrow tip).
 
 **Content**
 - **1–4 items, spaced apart** in the free right two-thirds, not touching (`Slots`), at 15–25 % of frame height.
 - **Item types:**
   - flat icons;
   - framed paintings;
-  - oval soft photos for buildings and places;
-  - framed maps with the region in red;
-  - flags.
-- A thrown or handed prop **flies and grows** into place (`in:'grow'`), like the tiara landing in the hands, and is then swapped for the costume pose.
+  - soft oval photos for buildings and places;
+  - flags;
+  - **maps:** unframed cream silhouettes with a red dot and a red place name;
+  - speech bubbles: white ovals with a long thin tail, cutting in with the speaker's pose;
+  - thought bubbles.
 
 **Words**
-- Words and numbers stand alone in bold comic lettering, 50–64 px, and fade and slide in (`in:'fade'`): "5 months", "aged 45", "3 POPES", "10,000s".
-- **Emphasis words are crimson** (`#B5123E`): "DEBT", "GUILTY", "massacred", "CHILDREN".
+- **Headline numbers, ages and crimson key words:**
+  - they **shrink from about 1.7× to 1× around their centre while fading in**: opaque after 3 frames, settled by frame 7, on ones (`fade_text`);
+  - this is about half of all big words, plus the odd icon (a red hat, a skull).
+- **Small labels, place names and dates just cut in** (`cut_text`).
+- Bold comic lettering, 50–64 px for headline words. **Emphasis words are crimson** (`#B5123E`): "DEBT", "GUILTY", "massacred".
 - Group names are small caps labels ("PEASANTS · KNIGHTS").
 
 **Counts**
-- Repeat the icon one by one across the spoken phrase (`count_grid`: 26 hats about 0.13 s apart, 4 donkeys in a 2×2 grid, rows of skulls), with the number beside them.
+- Repeat the icon **one every 4 frames (0.133 s)** (`count_grid`): 12 hats, 4 donkeys in a 2×2 grid, rows of skulls. Put the number beside them.
 
 **Accents**
-- A red brush X for false or cancelled things.
-- A curved red arrow for transfers.
-- Pixelation for censored images.
-- Dizzy stars and sweat drops on reactions.
+- A crimson X for false or cancelled things: **two straight flat bars, whole on one frame** (`red_x`, `snap:1`).
+- A curved red arrow for transfers, also whole on one frame.
+- Censoring: a cut to a pixelated copy with about 25 px blocks.
 
 **Recurring beats**
 - **Death:**
   1. Sick in bed: the sitting-up drawing, green face.
   2. `bed_swap` to the lying drawing, with the date in the header.
-  3. "aged NN" fades in.
+  3. "aged NN" shrinks and fades in.
   4. Competing accounts: white figure plus poison bottle.
   5. A tomb.
 - **Mid-video:** like and subscribe icons while the anchor gives a thumbs-up.
 - **Ending:** the carousel to the next subject.
 
-**Motion (measured at 30 fps)**
+**Motion (measured frame by frame in all 141 clips)**
 
 | Motion | Engine | Timing |
 |---|---|---|
-| Rise from the bottom edge | `in:'rise'` | 0.2 s, small overshoot |
-| Slide in from the right | `in:'right'` | 0.3 s, eased out |
-| Text fade and slide | `in:'fade'` | 0.1 s, 40 px |
-| Prop flies and grows | `in:'grow'` | 0.27 s |
-| Shrink a map or painting into a corner inset | `mv:'t,dx,dy,0.5'` | 0.27 s; keep it there |
-| Make room: items slide and shrink aside | `reflow` → `mv` | 0.2–0.27 s, on twos |
-| Push-in on the anchor | `push_in` → `mv` (scale 1.28) | 0.27 s, eased in and out, on twos |
-| Prop flies from hand to head, then costume swap | `prop_to_pose` | 0.33 s, then one frame |
-| Mood swap (red or green face) | `mood_swap` | one frame, in and back |
+| Character rises from the bottom | `in:'rise'` | 8 frames on ones, quadratic ease-out, starts tilted 12°, no overshoot |
+| Headline word or number appears | `in:'fade'` | shrinks 1.7× → 1× while fading in, 7 frames on ones |
+| Small label or date | cut | 1 frame |
+| Carousel pan | `carousel_items` (`mvLin`) | linear, 0.3 s, 945 px at 1080p, stops dead |
+| Prop flies and grows onto a character | `in:'grow'` + `mv`, `prop_to_pose` | 8–10 frames on ones, then a one-frame costume swap |
+| Make room, inset shrink, push-in | `mv`, `reflow`, `push_in` | 6–10 frames **on twos**, ease in and out |
+| Count icons | `count_grid` | one every 4 frames |
+| Mood, pose or costume change | `mood_swap`, `pose_swap` | 1 frame, a different drawing |
 | Bed pose change | `bed_swap` | out, 1–3 blank frames, in |
-| Icons, pose swaps and exits | `cutOut:1` | one frame, hard cut |
+| Icons, X marks, arrows, effect marks, exits | `cutOut`, `snap` | 1 frame |
 
-All motion in the clips steps **on twos (15 fps)**, so the 15 fps render matches.
+**Frame rate.** Entrances move on ones and make-room moves on twos, so **profile B renders at 30 fps**:
+- set `fps:30` at the top of `storyboard.json`;
+- capture with `30` instead of `15`.
+
+The engine keeps `mv` moves stepping on twos by itself.
 
 **Pacing**
 - **About 1 event per second.** The median gap is 0.97 s (p25–p75: 0.63–1.51 s).
-- Every pictured noun or number lands 0.1–0.2 s before its word.
+- Every pictured noun or number lands 0.12–0.22 s before its word.
 - The anchor carries through cuts; items leave on the cut.
 
 
@@ -402,7 +440,16 @@ scene('script phrase that starts the beat', ('Subject', 'date / place', 'context
 
 ## Good judgment calls
 - **Asset request for profile B.** Ask the pack for:
-  - a **pose set per main character**: neutral, angry (red face, shouting), shocked, sick (green face, sweat, thermometer), pointing, arms out, and each costume stage;
+  - an **expression set per main character**, each a full drawing in the same pose family (the face carries the mood):
+    - neutral;
+    - **angry** (V-brows, dot eyes, open shouting mouth with teeth and tongue, fist or pointing);
+    - **peak rage** (the same, with flat red skin);
+    - **shocked** (raised brows, round eyes, "O" mouth, hands on cheeks);
+    - **scared** (brows up in the middle, wavy mouth, sweat drops);
+    - **smug** (slanted brows, smirk);
+    - **sick** (green skin, droopy lids, sweat, thermometer);
+    - **dead** (X eyes);
+    - pointing, arms out, crossed arms, and each costume stage;
   - **bed drawings per character who falls ill or dies**: sitting up sick in bed, and lying in bed (asleep or dead), plus an empty bed;
   - a **head-and-shoulders bust** per chapter subject for the carousel;
   - the **narrator/historian**, the **plain white figure**, small crowd, clergy and soldier rows;
