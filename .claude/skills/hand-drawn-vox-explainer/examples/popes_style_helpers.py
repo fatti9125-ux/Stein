@@ -33,7 +33,7 @@ class Slots:
 def rise(a, t, x, h, y=1040, lab=None, ptr=0, out=None):
     """A supporting character rises from below the bottom edge (0.2 s, small overshoot)."""
     d = dict(k='img', a=a, x=x, y=y, h=h, at=t, **{'in': 'rise'})
-    if lab: d.update(lab=lab, ptr=ptr or 0, ls=30)
+    if lab: d.update(lab=lab, ptr=ptr or 0, ls=38)
     if out is not None: d['out'] = out
     return d
 
@@ -52,7 +52,7 @@ def icon(a, t, slot, h=240, lab=None, ptr=0, grow=False):
     x, y = slot
     d = dict(k='img', a=a, x=x, y=y + h / 2, h=h, at=t, center=1)
     if grow: d['in'] = 'grow'
-    if lab: d.update(lab=lab, ptr=ptr, ls=30)
+    if lab: d.update(lab=lab, ptr=ptr, ls=38)
     return d
 
 
